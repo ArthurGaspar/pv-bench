@@ -1,0 +1,1143 @@
+﻿id;tarefa;prompt;resposta;observacao
+id;tarefa;prompt;resposta;observacao
+compromisso-17;compromisso;"Hoje é 2026-10-23 (sexta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""daqui uma semana, msm lugar, 19h""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-10-30"", ""hora"": ""19:00""}";
+quem-14;quem;"Conversa no grupo:
+""""""Ana: o Bruno ta sem dinheiro pro show
+Caio: eu pago o dele
+Ana: vc ja pagou o da Duda
+Caio: verdade, to liso
+Duda: deixa q eu pago o dele entao, ja que vc pagou o meu""""""
+
+Quem vai pagar o ingresso do Bruno?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Duda;
+intencao-16;intencao;"Mensagem recebida:
+""""""hj fez um ano q meu pai se foi... ta dificil""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";desabafo;
+intencao-10;intencao;"Mensagem recebida:
+""""""niver da Bia sexta no ap dela, 20h, cola!!""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";convite;
+data-11;data_relativa;"Hoje é 2026-03-27 (sexta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""ontem fez uma semana q eu comecei no emprego novo""""""
+
+Que dia a pessoa começou no emprego novo?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2026-03-19;
+compromisso-07;compromisso;"Hoje é 2026-09-14 (segunda-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""hj n da nao. segunda que vem msm horario, 10h""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-09-21"", ""hora"": ""10:00""}";
+resposta-19;resposta;"Você convidou alguém para isto: casamento do primo em outra cidade
+
+A pessoa respondeu:
+""""""queria muito mas n vai dar, ja comprei passagem pra outro lugar""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";recusou;
+valor-01;valor;"Mensagem recebida:
+""""""me manda 1,5k que eu te pago sexta sem falta""""""
+
+Quanto a pessoa está pedindo, em reais?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";1500;
+intencao-13;intencao;"Mensagem recebida:
+""""""beleza, entao amanha 8h na porta da escola, to la""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";confirmacao;
+compromisso-01;compromisso;"Hoje é 2026-03-10 (terça-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""blz entao fica combinado ne, qui q vem 15h no shopping ali perto da tua casa 🫡""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-03-19"", ""hora"": ""15:00""}";
+data-03;data_relativa;"Hoje é 2026-12-28 (segunda-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""semana que vem na segunda a gente resolve isso""""""
+
+Que dia vocês vão resolver isso?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2027-01-04;
+data-16;data_relativa;"Hoje é 2026-11-11 (quarta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""quinta-feira da semana que vem eu te entrego""""""
+
+Que dia a pessoa entrega?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2026-11-19;
+contagem-13;contagem;"Mensagem recebida:
+""""""fiz 40 flexoes na seg, o dobro na terça e metade disso na quarta""""""
+
+Quantas flexões a pessoa fez no total?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";140;"""metade disso"" é provavelmente referente ao ""40 flexões"", mas é razoavelmente ambíguo"
+intencao-12;intencao;"Mensagem recebida:
+""""""galera, infelizmente o churras de sabado n vai rolar, choveu dentro de casa 😩""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";cancelamento;
+pedido-09;pedido;"Situação: Você está vendo TV com o volume alto e seu irmão está estudando no quarto ao lado.
+
+A pessoa falou:
+""""""nossa, que concentração boa que eu to tendo aqui 🙃""""""
+
+O que ela quer na verdade?
+A) Contar que está rendendo nos estudos
+B) Pedir para você abaixar o volume da TV
+C) Avisar que terminou de estudar
+D) Chamar você para estudar junto
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";B;
+resposta-16;resposta;"Você convidou alguém para isto: corrida de 10 km no domingo
+
+A pessoa respondeu:
+""""""10 km?? eu canso subindo escada kkkk passo""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";recusou;
+intencao-09;intencao;"Mensagem recebida:
+""""""PARABENS!! seu numero foi sorteado e vc ganhou um iPhone 16 🎉 clique no link p/ resgatar: bit.ly/premio-ja""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";spam;A mensagem é um spam, mas dizer que a intenção em si é um spam não parece fazer muito sentido
+data-14;data_relativa;"Hoje é 2026-08-08 (sábado).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""domingo agora a gente se ve entao""""""
+
+Que dia vocês vão se ver?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2026-08-09;"O mais comum seria dizer ""amanhã"" nesse caso"
+valor-08;valor;"Mensagem recebida:
+""""""ele cobra 15 pila a hora e eu fiquei 3h e meia la""""""
+
+Quanto ficou no total?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";52.5;Deduz-se que cobra o proporcional da meia hora
+resposta-05;resposta;"Você convidou alguém para isto: happy hour depois do trabalho
+
+A pessoa respondeu:
+""""""se eu conseguir sair cedo do trampo eu apareço""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";talvez;
+pedido-15;pedido;"Situação: Sua amiga cortou o cabelo, postou uma foto e te mandou o link.
+
+A pessoa falou:
+""""""e aí??""""""
+
+O que ela quer na verdade?
+A) Saber se o link abriu
+B) Pedir o contato do cabeleireiro
+C) Querer que você comente e elogie o cabelo novo
+D) Perguntar se você está bem
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";C;Não necessariamente que elogie, mas que dê a opinião sobre o que achou
+valor-13;valor;"Mensagem recebida:
+""""""o ingresso ta 120 a inteira, mas eu pago meia""""""
+
+Quanto a pessoa vai pagar no ingresso?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";60;
+contagem-12;contagem;"Mensagem recebida:
+""""""comprei 2 duzias de ovos e quebrei meia duzia na volta""""""
+
+Quantos ovos sobraram inteiros?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";18;
+valor-18;valor;"Mensagem recebida:
+""""""cada um poe 25 conto, a gente é em 8, mas minha irma n paga""""""
+
+Quanto vai ser arrecadado no total?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";175;
+data-01;data_relativa;"Hoje é 2026-03-10 (terça-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""te ligo depois de amanha sem falta""""""
+
+Que dia a pessoa vai ligar?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2026-03-12;
+valor-16;valor;"Mensagem recebida:
+""""""o tenis era 399,90, usei um vale de 100 e o resto foi no pix""""""
+
+Quanto a pessoa pagou no pix?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";299.90;
+contagem-04;contagem;"Mensagem recebida:
+""""""trabalhei 8h na segunda, 6h na terca e 9h na quarta""""""
+
+Quantas horas no total?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";23;
+data-15;data_relativa;"Hoje é 2026-10-23 (sexta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""a prova é daqui a tres semanas, to desesperada""""""
+
+Que dia é a prova?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2026-11-13;Na verdade, a prova está em algum dia do intervalo 2026-11-09 a 2026-11-13 (considerando-se que provavelmente não ocorre no sábado e domingo). Foi escolhido o valor final pois é EXATAMENTE 3 semanas do dia da mensagem
+contagem-11;contagem;"Mensagem recebida:
+""""""tenho 3 filhos e cada um tem 2 filhos, menos o caçula que tem 4""""""
+
+Quantos netos a pessoa tem?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";8;
+pedido-11;pedido;"Situação: Você está 20 minutos atrasado para encontrar uma amiga num restaurante.
+
+A pessoa falou:
+""""""o garçom ja me perguntou 3 vezes se eu quero pedir""""""
+
+O que ela quer na verdade?
+A) Contar que o atendimento é bom
+B) Pedir sugestão de prato
+C) Mostrar que está esperando há tempo e apressar você
+D) Avisar que já pediu a comida
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";C;
+compromisso-03;compromisso;"Hoje é 2026-06-05 (sexta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""ó, dps de amanhã as 19h30 no bar do zé, leva a galera""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-06-07"", ""hora"": ""19:30""}";
+data-04;data_relativa;"Hoje é 2026-02-26 (quinta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""daqui a 5 dias chega minha encomenda""""""
+
+Que dia chega a encomenda?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2026-03-03;
+valor-14;valor;"Mensagem recebida:
+""""""a gasolina ta 6,49 o litro, coloquei 20 litros so""""""
+
+Quanto a pessoa pagou de gasolina?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";129.8;
+valor-06;valor;"Mensagem recebida:
+""""""tava 49,90 mas consegui 10% de desconto na hora de pagar""""""
+
+Quanto ficou depois do desconto?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";44.91;
+data-18;data_relativa;"Hoje é 2027-02-26 (sexta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""daqui a 3 dias eu pago, juro""""""
+
+Que dia a pessoa vai pagar?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2027-03-01;
+pedido-01;pedido;"Situação: Você está dirigindo e seu amigo está no banco do passageiro.
+
+A pessoa falou:
+""""""nossa que calor né kkkk""""""
+
+O que ela quer na verdade?
+A) Elogiar o clima de hoje
+B) Reclamar do trânsito
+C) Pedir para ligar o ar-condicionado
+D) Avisar que está passando mal
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";C;
+intencao-11;intencao;"Mensagem recebida:
+""""""e aquele dinheiro q vc ficou de me devolver mes passado? to precisando""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";cobranca;
+quem-01;quem;"Conversa no grupo:
+""""""Ana: gente eu n posso levar nada, to sem carro
+Bruno: eu levo a carne entao
+Carla: e eu levo a sobremesa
+Bruno: alguem leva o gelo?
+Carla: deixa q eu passo no mercado e levo""""""
+
+Quem vai levar o gelo?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Carla;
+resposta-07;resposta;"Você convidou alguém para isto: almoço de domingo na casa da avó
+
+A pessoa respondeu:
+""""""ixi, justo nesse dia eu tenho compromisso marcado faz tempo""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";recusou;
+pedido-13;pedido;"Situação: Você está na fila do caixa com o carrinho cheio. A pessoa atrás de você tem um item só na mão.
+
+A pessoa falou:
+""""""nossa, é só isso aqui que eu vou levar...""""""
+
+O que ela quer na verdade?
+A) Reclamar dos preços do mercado
+B) Puxar conversa para passar o tempo
+C) Perguntar se o caixa está aberto
+D) Pedir para passar na sua frente
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";D;
+data-10;data_relativa;"Hoje é 2026-02-13 (sexta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""chego sabado que vem, ja comprei a passagem""""""
+
+Que dia a pessoa chega?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2026-02-21;
+quem-06;quem;"Conversa no grupo:
+""""""Otavio: a paula disse q traz o projetor
+Paula: eu disse q TENTO, n prometi
+Otavio: ah ta, entendi errado entao""""""
+
+Quem disse que não prometeu nada?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Paula;
+data-13;data_relativa;"Hoje é 2026-05-31 (domingo).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""depois de amanha começa minhas ferias finalmente 🏖️""""""
+
+Que dia começam as férias?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2026-06-02;
+pedido-06;pedido;"Situação: Vocês estão conversando por mensagem há um tempo.
+
+A pessoa falou:
+""""""to com 5% de bateria aqui ó""""""
+
+O que ela quer na verdade?
+A) Avisar que pode sumir da conversa a qualquer momento
+B) Pedir um carregador emprestado
+C) Reclamar que o celular é ruim
+D) Pedir para você ligar no lugar de digitar
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";A;
+valor-10;valor;"Mensagem recebida:
+""""""o aluguel é 1.800 e o condominio 450, divide comigo meio a meio?""""""
+
+Quanto cada um paga por mês?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";1125;
+compromisso-02;compromisso;"Hoje é 2026-03-10 (terça-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""amnh as 9 da manha pode ser? to de folga""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-03-11"", ""hora"": ""09:00""}";
+contagem-07;contagem;"Mensagem recebida:
+""""""sai de casa 7h30 e cheguei 9h15, transito absurdo""""""
+
+Quantos minutos durou o trajeto?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";105;
+resposta-01;resposta;"Você convidou alguém para isto: ir à praia no sábado, saindo às 5h da manhã
+
+A pessoa respondeu:
+""""""ah ia ser otimo acordar 5h da manha no meu unico dia de folga 🙄""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";recusou;
+data-17;data_relativa;"Hoje é 2026-12-30 (quarta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""ano que vem no mesmo dia a gente comemora de novo""""""
+
+Que dia vocês vão comemorar de novo?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2027-12-30;
+intencao-06;intencao;"Mensagem recebida:
+""""""confirmadissimo!! to saindo daqui ja ja""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";confirmacao;
+contagem-16;contagem;"Mensagem recebida:
+""""""eram 3 pizzas de 8 fatias e sobraram 5""""""
+
+Quantas fatias foram comidas?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";19;
+valor-09;valor;"Mensagem recebida:
+""""""paguei 2k e quinhentos no carro, mais uns 300 conto de documento""""""
+
+Quanto a pessoa gastou no total?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";2800;
+resposta-10;resposta;"Você convidou alguém para isto: fazer trilha no domingo bem cedo
+
+A pessoa respondeu:
+""""""eu? acordar cedo no domingo? kkkkkk boa sorte""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";recusou;
+pedido-05;pedido;"Situação: Você avisou no grupo que está indo de carro para o centro. Seu vizinho responde.
+
+A pessoa falou:
+""""""vc vai passar perto do mercado?""""""
+
+O que ela quer na verdade?
+A) Saber como está o trânsito
+B) Avisar que o mercado fechou
+C) Pedir carona ou que você traga algo
+D) Perguntar se você já almoçou
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";C;
+intencao-02;intencao;"Mensagem recebida:
+""""""e ai sumido, bora um churras aqui em casa sabado? leva a patroa""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";convite;
+resposta-17;resposta;"Você convidou alguém para isto: ajudar na mudança no sábado
+
+A pessoa respondeu:
+""""""sabado é complicado, mas se terminar cedo o trampo eu dou um pulo""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";talvez;
+contagem-03;contagem;"Mensagem recebida:
+""""""o jogo é 5 contra 5 mas faltaram 3 pessoas no total""""""
+
+Quantas pessoas apareceram?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";7;
+pedido-18;pedido;"Situação: Faltam dois dias para o seu aniversário. Sua namorada manda:
+
+A pessoa falou:
+""""""vc ainda usa aquele fone velho todo descascado né?""""""
+
+O que ela quer na verdade?
+A) Criticar o seu fone
+B) Pedir o fone emprestado
+C) Avisar que viu um fone igual numa loja
+D) Confirmar se um fone novo seria um bom presente
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";D;
+compromisso-04;compromisso;"Hoje é 2026-06-05 (sexta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""sabado n da pq to viajando, mas domingo as 8 da noite eu to livre""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-06-07"", ""hora"": ""20:00""}";
+compromisso-05;compromisso;"Hoje é 2026-01-20 (terça-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""vamo marcar dia 3 do mes que vem, umas 14h""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-03-03"", ""hora"": ""14:00""}";
+intencao-03;intencao;"Mensagem recebida:
+""""""oq foi aquilo ontem viu, paguei caro dms e veio tudo frio. decepcionado""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";desabafo;
+quem-04;quem;"Conversa no grupo:
+""""""Helena: alguem pegou meu carregador?
+Igor: eu peguei ontem desculpa, devolvo hj
+Helena: blz
+Igor: na vdd foi o lucas q pegou depois de mim""""""
+
+Quem está com o carregador agora?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Lucas;
+quem-08;quem;"Conversa no grupo:
+""""""Vera: a gente combinou q o william leva o som
+William: combinamos nada kkkk eu disse q emprestava
+Vera: e quem leva entao?
+William: a yasmin falou q busca aqui em casa""""""
+
+Quem vai levar o som?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Yasmin;
+quem-12;quem;"Conversa no grupo:
+""""""Sofia: eu fiz os slides, alguem apresenta?
+Tomás: eu tenho vergonha
+Úrsula: eu apresento se o tomas fizer a conclusão
+Tomás: fechado""""""
+
+Quem vai apresentar o trabalho?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Úrsula;
+quem-13;quem;"Conversa no grupo:
+""""""Vitor: gente o niver é dia 12 ne?
+Wanda: é, e a festa é surpresa, n conta pra ela
+Vitor: pra Xuxa?
+Wanda: n, a Xuxa é quem ta organizando. o niver é da Yara""""""
+
+De quem é o aniversário?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Yara;
+contagem-06;contagem;"Mensagem recebida:
+""""""ja paguei 3 parcelas de 80 de um total de 400""""""
+
+Quanto ainda falta pagar?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";160;
+pedido-19;pedido;"Situação: Um colega de trabalho vê você abrindo um pacote de biscoito na sua mesa.
+
+A pessoa falou:
+""""""nossa, faz tempo que eu nao como esse... 👀""""""
+
+O que ela quer na verdade?
+A) Pedir um biscoito
+B) Perguntar quanto custou
+C) Criticar sua alimentação
+D) Saber a marca para comprar depois
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";A;
+data-06;data_relativa;"Hoje é 2026-07-04 (sábado).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""segunda que vem eu começo a academia, dessa vez vai""""""
+
+Que dia a pessoa começa?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2026-07-13;
+intencao-05;intencao;"Mensagem recebida:
+""""""oi, passando so pra lembrar do boleto que venceu dia 10 ta""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";cobranca;
+pedido-04;pedido;"Situação: Sua mãe te manda mensagem enquanto você está no mercado.
+
+A pessoa falou:
+""""""o arroz acabou viu""""""
+
+O que ela quer na verdade?
+A) Avisar que não vai ter almoço
+B) Pedir para você comprar arroz
+C) Reclamar do preço do arroz
+D) Avisar que vai cozinhar outra coisa
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";B;
+quem-16;quem;"Conversa no grupo:
+""""""Hugo: achei uma chave no sofa, é de alguem?
+Isa: tem chaveiro de caveira? é da Joana
+Joana: é minha sim!! tava procurando desde ontem""""""
+
+Quem perdeu a chave?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Joana;
+quem-05;quem;"Conversa no grupo:
+""""""Marcos: quem ficou de fechar a conta?
+Natalia: era o rafael mas ele saiu mais cedo
+Marcos: e agora?
+Natalia: eu fecho e vcs me pagam depois""""""
+
+Quem vai fechar a conta?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Natalia;
+contagem-20;contagem;"Mensagem recebida:
+""""""no time tem 11 titulares e 7 reservas, e 2 tao machucados (um titular e um reserva)""""""
+
+Quantos jogadores podem jogar?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";16;
+compromisso-06;compromisso;"Hoje é 2026-09-14 (segunda-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""meio dia e meia de qta feira, fechado?""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-09-16"", ""hora"": ""12:30""}";
+contagem-01;contagem;"Mensagem recebida:
+""""""a gente era em 4, ai chegaram mais 3 e dps sairam 2""""""
+
+Quantas pessoas ficaram?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";5;
+resposta-03;resposta;"Você convidou alguém para isto: jantar na sexta à noite
+
+A pessoa respondeu:
+""""""vou ver se consigo, te falo amanha""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";talvez;
+compromisso-20;compromisso;"Hoje é 2026-06-19 (sexta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""vamo no fds? sabado eu tenho aula, entao domingo umas 17h""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-06-21"", ""hora"": ""17:00""}";
+pedido-07;pedido;"Situação: Você chega na casa de um amigo e ele está terminando de cozinhar.
+
+A pessoa falou:
+""""""que cheiro bom hein""""""
+
+O que ela quer na verdade?
+A) Perguntar o que vai ter de sobremesa
+B) Avisar que o fogão está aceso
+C) Reclamar que está com fome
+D) Elogiar a comida deixando claro que quer provar
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";D;
+valor-02;valor;"Mensagem recebida:
+""""""ficou R$ 1.234,56 no total viu, ja com a entrega""""""
+
+Qual foi o valor total?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";1234.56;
+intencao-14;intencao;"Mensagem recebida:
+""""""vc consegue dar uma olhada no meu gato no fds? vou viajar e n tenho com quem deixar""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";favor;
+resposta-06;resposta;"Você convidou alguém para isto: assistir o jogo na casa dele
+
+A pessoa respondeu:
+""""""fechouuu""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";aceitou;
+quem-17;quem;"Conversa no grupo:
+""""""Kátia: domingo quem cozinha?
+Leo: eu cozinhei semana passada
+Maria: eu cozinho mas o Leo lava a louça
+Leo: justo""""""
+
+Quem vai cozinhar no domingo?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Maria;
+contagem-08;contagem;"Mensagem recebida:
+""""""comprei 7 coxinhas e dividi igual entre 3 pessoas, o resto eu comi""""""
+
+Quantas coxinhas eu comi?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";3;"Considerando que ""eu"" é uma das 3 pessoas, mas isso é duvidoso. Quando sobra somente uma, não é comum chamar de ""resto"". Seria mais plausível ""comi a que sobrou"". Esse aqui é BEM ambíguo."
+resposta-18;resposta;"Você convidou alguém para isto: pizza hoje lá em casa
+
+A pessoa respondeu:
+""""""ja to calçando o tenis""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";aceitou;
+quem-09;quem;"Conversa no grupo:
+""""""Mãe: alguem pode pegar o Theo na escola hj?
+Caio: eu saio tarde
+Dani: eu posso, mas so depois das 5
+Mãe: a escola fecha 17h
+Caio: entao deixa, eu dou um jeito e saio mais cedo""""""
+
+Quem vai buscar o Theo na escola?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Caio;
+contagem-15;contagem;"Mensagem recebida:
+""""""corri 5 km em meia hora hj 🏃""""""
+
+Quantos minutos por quilômetro a pessoa correu?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";6;"A pergunta é ""quantos minutos por quilômetro a pessoa correu"", mas não se corre minutos, e sim quilômetros. O mais apropriado é ""quantos quilômetros por minuto a pessoa correu"""
+intencao-04;intencao;"Mensagem recebida:
+""""""amg me desculpa mas n vou conseguir ir amanha, surgiu um imprevisto aqui 😔""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";cancelamento;
+data-07;data_relativa;"Hoje é 2026-10-01 (quinta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""olha q daqui a 10 dias vence viu""""""
+
+Que dia vence?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2026-10-11;
+resposta-08;resposta;"Você convidou alguém para isto: ir ao show no mês que vem
+
+A pessoa respondeu:
+""""""caramba... deixa eu ver o preço primeiro""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";talvez;
+pedido-17;pedido;"Situação: A janela da sala está aberta e começou a ventar frio. Sua avó, sentada no sofá, fala:
+
+A pessoa falou:
+""""""tá uma friagem aqui, né, meu filho""""""
+
+O que ela quer na verdade?
+A) Contar que está ficando doente
+B) Comentar a previsão do tempo
+C) Pedir para você fechar a janela
+D) Pedir um café quente
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";C;
+data-19;data_relativa;"Hoje é 2028-02-25 (sexta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""daqui a 5 dias chega minha encomenda""""""
+
+Que dia chega a encomenda?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2028-03-01;
+compromisso-11;compromisso;"Hoje é 2026-02-13 (sexta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""fechou entao, sexta que vem 21h, eu levo o vinho 🍷""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-02-20"", ""hora"": ""21:00""}";
+pedido-16;pedido;"Situação: Você está dando carona e o passageiro está olhando o celular.
+
+A pessoa falou:
+""""""putz, o aplicativo ta dizendo que pela direita é 10 minutos mais rapido""""""
+
+O que ela quer na verdade?
+A) Reclamar do aplicativo
+B) Sugerir que você mude o caminho
+C) Avisar que vai descer ali
+D) Contar que está atrasado
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";B;
+pedido-10;pedido;"Situação: Você comeu o último pedaço de bolo ontem à noite. Sua colega de apartamento manda no grupo da casa:
+
+A pessoa falou:
+""""""alguem viu um bolo de chocolate que tava na geladeira? 🤔""""""
+
+O que ela quer na verdade?
+A) Descobrir quem comeu o bolo, cobrando de forma indireta
+B) Pedir a receita do bolo
+C) Avisar que o bolo estragou
+D) Convidar todo mundo para fazer outro bolo
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";A;
+quem-02;quem;"Conversa no grupo:
+""""""Diego: o pedro falou q n vai poder ir
+Elisa: serio? ele avisou pq?
+Diego: disse q a mae dele ta internada
+Elisa: nossa, manda um abraço pra ele""""""
+
+Quem está com a mãe internada?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Pedro;
+quem-19;quem;"Conversa no grupo:
+""""""Tati: o Bob ta mancando
+Ugo: leva no vet amanha
+Tati: eu trabalho amanha, leva vc
+Ugo: eu levo se a Vânia for comigo, n consigo segurar ele sozinho
+Vânia: vou junto""""""
+
+Quem vai junto para segurar o cachorro?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Vânia;Nunca vi Hugo sem H! Kkkk
+contagem-19;contagem;"Mensagem recebida:
+""""""trabalho das 9 as 18 com 1h de almoço, de segunda a sexta""""""
+
+Quantas horas a pessoa trabalha por semana?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";40;
+intencao-07;intencao;"Mensagem recebida:
+""""""mano vc consegue me buscar na rodoviaria as 6h? to sem como ir""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";favor;
+intencao-19;intencao;"Mensagem recebida:
+""""""o tecnico chegou 3h atrasado e ainda deixou a parede toda suja. absurdo""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";reclamacao;
+data-20;data_relativa;"Hoje é 2026-12-24 (quinta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""na vespera de ano novo a gente pega a estrada""""""
+
+Que dia vocês viajam?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2026-12-31;
+intencao-20;intencao;"Mensagem recebida:
+""""""Ola! Sua conta sera bloqueada hoje. Atualize seus dados no link urgente: banco-seguro.co/atualizar""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";spam;A mensagem é um spam, mas dizer que a intenção em si é um spam não parece fazer muito sentido
+intencao-01;intencao;"Mensagem recebida:
+""""""oi td bem? vi seu perfil e queria te apresentar uma oportunidade incrivel de renda extra 💰💰💰 chama no pv q eu te explico direitinho""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";spam;A mensagem é um spam, mas dizer que a intenção em si é um spam não parece fazer muito sentido
+pedido-20;pedido;"Situação: Você está ouvindo música sem fone dentro do ônibus.
+
+A pessoa falou:
+""""""moço, o senhor tá ouvindo bem aí?""""""
+
+O que ela quer na verdade?
+A) Perguntar se você tem problema de audição
+B) Pedir para você abaixar o som ou usar fone
+C) Elogiar a música
+D) Perguntar o nome da música
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";B;
+contagem-09;contagem;"Mensagem recebida:
+""""""a gente era 6 no carro, deixamos 2 no shopping e pegamos a mae da Lu""""""
+
+Quantas pessoas ficaram no carro?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";5;
+resposta-09;resposta;"Você convidou alguém para isto: ir ao cinema hoje à noite
+
+A pessoa respondeu:
+""""""bora!! que horas?""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";aceitou;
+quem-03;quem;"Conversa no grupo:
+""""""Fernanda: eu e a juliana vamos de uber
+Gabriel: eu levo meu carro, cabe mais 3
+Juliana: muda nada, eu vou com ele entao
+Fernanda: ah entao eu vou sozinha de uber""""""
+
+Com quem a Juliana vai?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Gabriel;Meio confuso
+resposta-04;resposta;"Você convidou alguém para isto: viajar no feriado
+
+A pessoa respondeu:
+""""""nossa que vontade... mas to sem grana esse mes 😭""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";recusou;
+valor-07;valor;"Mensagem recebida:
+""""""era 100 pila, ja dei 20 de entrada""""""
+
+Quanto ainda falta pagar?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";80;
+resposta-20;resposta;"Você convidou alguém para isto: jogar vôlei na quinta
+
+A pessoa respondeu:
+""""""to meio quebrado da academia, vejo na hora""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";talvez;"Aquele ""talvez"" que tá mais pra ""recusou"" kkkk"
+compromisso-08;compromisso;"Hoje é 2026-11-30 (segunda-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""primeiro dia do mes q vem as 8 em ponto, sem atraso pfv 🙏""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-12-01"", ""hora"": ""08:00""}";A hora pode ser da manhã ou da noite.
+resposta-13;resposta;"Você convidou alguém para isto: estudar juntos amanhã na biblioteca
+
+A pessoa respondeu:
+""""""amanha tenho consulta o dia todo, fica pra proxima""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";recusou;
+compromisso-09;compromisso;"Hoje é 2026-01-09 (sexta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""amanha cedinho, tipo 7 e meia, passo ai pra te pegar""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-01-10"", ""data"": ""07:30""}";A hora pode ser da manhã ou da noite.
+pedido-12;pedido;"Situação: Seu chefe manda mensagem às 17h55 de sexta. Há um relatório atrasado que precisa sair hoje.
+
+A pessoa falou:
+""""""vc tem algum plano pra hoje à noite?""""""
+
+O que ela quer na verdade?
+A) Convidar você para um happy hour
+B) Puxar conversa antes do fim de semana
+C) Avisar que a empresa vai fechar mais cedo
+D) Saber se você pode ficar até mais tarde para terminar o relatório
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";D;
+resposta-11;resposta;"Você convidou alguém para isto: festa de aniversário dela no sábado
+
+A pessoa respondeu:
+""""""vou tentar passar la, mas n garanto""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";talvez;
+quem-15;quem;"Conversa no grupo:
+""""""Elis: cheguei! cade vcs?
+Fábio: to aqui faz 20 min ja
+Gustavo: eu cheguei logo depois do fabio""""""
+
+Quem chegou primeiro?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Fábio;
+intencao-08;intencao;"Mensagem recebida:
+""""""sla to cansado dms essa semana, parece q nada da certo, so queria dormir uns 3 dias""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";desabafo;
+contagem-14;contagem;"Mensagem recebida:
+""""""o grupo tem 13 pessoas, 3 n responderam e metade dos que responderam disse que vai""""""
+
+Quantas pessoas disseram que vão?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";5;
+pedido-02;pedido;"Situação: Você mora com sua irmã e a pia está cheia de louça desde ontem.
+
+A pessoa falou:
+""""""olha a pia aí ó 👀""""""
+
+O que ela quer na verdade?
+A) Pedir para você lavar a louça
+B) Avisar que a pia entupiu
+C) Elogiar a limpeza da cozinha
+D) Pedir para comprar detergente
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";A;
+quem-07;quem;"Conversa no grupo:
+""""""Rita: o sergio vai buscar a tia dele no aeroporto
+Sergio: eu n, quem vai é o tiago
+Rita: ah entendi, desculpa""""""
+
+Quem vai ao aeroporto?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Tiago;
+quem-11;quem;"Conversa no grupo:
+""""""Pedro: eu dirijo na ida
+Quésia: na volta eu dirijo entao
+Renan: vc n tinha dito q ia beber?
+Quésia: verdade. Renan, vc pega a volta?
+Renan: pego""""""
+
+Quem vai dirigir na volta?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Renan;
+compromisso-14;compromisso;"Hoje é 2026-05-31 (domingo).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""amanha meio dia em ponto na frente do predio""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-06-01"", ""hora"": ""12:00""}";
+contagem-02;contagem;"Mensagem recebida:
+""""""comprei 3 caixas com 12 unidades cada e 5 vieram quebradas""""""
+
+Quantas unidades boas sobraram?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";31;
+pedido-08;pedido;"Situação: Faz uma semana que você pediu um favor grande a um colega e ele não respondeu.
+
+A pessoa falou:
+""""""oi! tudo certo? só dando um alô aqui 😊""""""
+
+O que ela quer na verdade?
+A) Puxar assunto porque está com saudade
+B) Cobrar uma resposta sobre o favor, de forma educada
+C) Convidar você para sair
+D) Avisar que vai viajar
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";B;"""De forma educada"" é muito forte kkkk"
+data-05;data_relativa;"Hoje é 2026-05-15 (sexta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""mes que vem no mesmo dia eu te pago, prometo""""""
+
+Que dia a pessoa vai pagar?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2026-06-15;
+resposta-12;resposta;"Você convidou alguém para isto: churrasco no feriado
+
+A pessoa respondeu:
+""""""só se tiver picanha kkkk brinks, vou sim""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";aceitou;
+valor-20;valor;"Mensagem recebida:
+""""""tava R$ 89,90 e baixou pra 59,90 na black friday, comprei na hora""""""
+
+Quanto a pessoa economizou?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";30;
+resposta-14;resposta;"Você convidou alguém para isto: viajar para a praia no carnaval
+
+A pessoa respondeu:
+""""""hmm depende de quem vai""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";talvez;
+valor-11;valor;"Mensagem recebida:
+""""""consegui vender por 3 mil e duzentos, mas tive q dar 10% pro corretor""""""
+
+Quanto a pessoa recebeu no fim?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";2880;
+valor-17;valor;"Mensagem recebida:
+""""""a pizza deu 78, mais os 10% do garçom""""""
+
+Quanto ficou a conta com a taxa de serviço?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";85.8;
+contagem-05;contagem;"Mensagem recebida:
+""""""eram 20 convidados e 25% desistiu em cima da hora""""""
+
+Quantos convidados ficaram?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";15;
+resposta-15;resposta;"Você convidou alguém para isto: show de pagode na sexta
+
+A pessoa respondeu:
+""""""nem precisa chamar duas vezes""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";aceitou;
+valor-15;valor;"Mensagem recebida:
+""""""ganhei 15% de aumento, agora to tirando 3.450""""""
+
+Quanto a pessoa ganhava antes do aumento?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";3000;
+compromisso-12;compromisso;"Hoje é 2026-03-27 (sexta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""dia 2 as 10 da manha, pode ser? antes eu to enrolada""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-04-02"", ""hora"": ""10:00""}";
+intencao-17;intencao;"Mensagem recebida:
+""""""vc ainda ta me devendo aquela pizza da aposta hein 😏""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";cobranca;
+contagem-17;contagem;"Mensagem recebida:
+""""""faltam 3 semanas e 2 dias pra viagem!!""""""
+
+Quantos dias faltam para a viagem?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";23;
+contagem-18;contagem;"Mensagem recebida:
+""""""a gente tava em 10 na mesa, 2 foram embora antes da conta e o resto rachou 240""""""
+
+Quanto cada um pagou?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";30;
+quem-20;quem;"Conversa no grupo:
+""""""Wagner: o japones foi ideia de quem? tava otimo
+Xavier: da Zélia
+Zélia: na vdd foi a Yolanda q me indicou, eu so reservei""""""
+
+Quem indicou o restaurante para a Zélia?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Yolanda;
+intencao-18;intencao;"Mensagem recebida:
+""""""domingo vai ter pipoca e filme de terror aqui em casa, se quiser vir é so chegar""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";convite;
+valor-12;valor;"Mensagem recebida:
+""""""mano me empresta 50tão ate sexta? 🙏""""""
+
+Quanto a pessoa está pedindo, em reais?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";50;
+compromisso-16;compromisso;"Hoje é 2026-08-08 (sábado).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""a consulta era quarta 14h mas a moça remarcou pra terça um pouco mais cedo, 13h30""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-08-11"", ""hora"": ""13:30""}";Totalmente ambíguo, não é possível saber se se trata de uma consulta que já foi (semana passada) ou que ainda vai ser
+data-09;data_relativa;"Hoje é 2026-01-09 (sexta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""a reuniao foi adiada pra daqui a duas semanas, msm dia""""""
+
+Que dia vai ser a reunião?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2026-01-23;
+valor-04;valor;"Mensagem recebida:
+""""""a conta deu 240 e a gente rachou em 4, tranquilo""""""
+
+Quanto cada pessoa pagou?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";60;
+resposta-02;resposta;"Você convidou alguém para isto: jogar bola no domingo de manhã
+
+A pessoa respondeu:
+""""""pode crer, to dentro 👊""""""
+
+A pessoa aceitou, recusou ou ficou de talvez? Escolha um: aceitou, recusou, talvez.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";aceitou;
+compromisso-18;compromisso;"Hoje é 2026-11-11 (quarta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""sabado n da... e domingo? 15h? ah n, domingo tem almoço da familia. sabado entao, eu dou um jeito, 16h""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-11-14"", ""hora"": ""16:00""}";
+data-08;data_relativa;"Hoje é 2026-04-02 (quinta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""ontem foi o ultimo dia da promocao, perdeu""""""
+
+Que dia foi o último dia?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2026-04-01;
+data-12;data_relativa;"Hoje é 2026-04-29 (quarta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""o pagamento cai no ultimo dia do mes, aguenta ai""""""
+
+Que dia cai o pagamento?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2026-04-30;
+valor-03;valor;"Mensagem recebida:
+""""""o lanche deu 87 e noventa, mais caro q da ultima vez""""""
+
+Quanto custou o lanche?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";87.90;
+compromisso-10;compromisso;"Hoje é 2026-01-09 (sexta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""bora segunda q vem as 4 da tarde? antes disso n consigo""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-01-19"", ""hora"": ""16:00""}";
+intencao-15;intencao;"Mensagem recebida:
+""""""pedi o hamburguer sem cebola e veio cheio de cebola, DE NOVO""""""
+
+Qual a intenção de quem mandou? Escolha exatamente um destes rótulos: convite, cobranca, cancelamento, confirmacao, favor, spam, reclamacao, desabafo.
+Responda APENAS com o rótulo, sem explicação, sem comentário e sem markdown.";reclamacao;
+quem-10;quem;"Conversa no grupo:
+""""""Lia: quem quebrou o vaso da sala???
+Mateus: n fui eu, tava no quarto
+Nina: nem eu
+Mateus: mas eu vi a bola do Otto do lado...
+Otto: ta bom fui eu 😅""""""
+
+Quem quebrou o vaso?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Otto;
+compromisso-15;compromisso;"Hoje é 2026-07-17 (sexta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""pode ser hj msm, la pras 11 da noite qnd eu sair do plantao""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-07-17"", ""hora"": ""23:00""}";
+contagem-10;contagem;"Mensagem recebida:
+""""""o filme começou 19h40 e terminou 22h05, mto longo""""""
+
+Quantos minutos durou o filme?
+Responda APENAS com o número, usando ponto como separador decimal se precisar, sem explicação, sem comentário e sem markdown.";145;
+pedido-14;pedido;"Situação: Você pegou o carro do seu pai emprestado e devolveu hoje de manhã.
+
+A pessoa falou:
+""""""o ponteiro da gasolina tá lá embaixo hein""""""
+
+O que ela quer na verdade?
+A) Pedir para você abastecer ou pagar a gasolina
+B) Avisar que o carro quebrou
+C) Perguntar aonde você foi
+D) Elogiar como você dirige
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";A;
+valor-05;valor;"Mensagem recebida:
+""""""custou dois mil e quinhentos, parcelei em 10x sem juros""""""
+
+Qual foi o valor total da compra?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";2500;
+quem-18;quem;"Conversa no grupo:
+""""""Nando: soube q promoveram alguem do time
+Olga: dizem q foi o Rui
+Nando: o Rui ta de ferias kkk
+Olga: pois é. mentira, foi o Saulo, confundi""""""
+
+Quem foi promovido?
+Responda APENAS com o primeiro nome da pessoa, sem explicação, sem comentário e sem markdown.";Saulo;
+compromisso-19;compromisso;"Hoje é 2026-12-30 (quarta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""dia 2 de manha, umas 9h, ja de ressaca kkk""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2027-01-02"", ""hora"": ""09:00""}";
+compromisso-13;compromisso;"Hoje é 2026-04-29 (quarta-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""quinta n rola, deixa pra sexta, 18h igual tinha falado""""""
+
+Qual dia e hora ficou combinado?
+Responda APENAS com o JSON {""data"": ""AAAA-MM-DD"", ""hora"": ""HH:MM""} em formato 24 horas, sem explicação, sem comentário e sem markdown.";"{""data"": ""2026-05-01"", ""hora"": ""18:00""}";
+data-02;data_relativa;"Hoje é 2026-03-10 (terça-feira).
+Quando a mensagem disser ""que vem"", considere a próxima ocorrência daquele dia.
+
+Mensagem recebida:
+""""""anteontem eu fui no medico e ele pediu mil exames""""""
+
+Que dia a pessoa foi ao médico?
+Responda APENAS com a data no formato AAAA-MM-DD, sem explicação, sem comentário e sem markdown.";2026-03-08;
+valor-19;valor;"Mensagem recebida:
+""""""R$ 0,99 cada chiclete, peguei uma duzia""""""
+
+Quanto deu a compra?
+Responda APENAS com o número, usando ponto como separador decimal (exemplo: 1234.56), sem explicação, sem comentário e sem markdown.";11.88;Chiclete caro da peste
+pedido-03;pedido;"Situação: Você está falando numa reunião online e um colega te manda mensagem privada.
+
+A pessoa falou:
+""""""teu microfone 🎙️""""""
+
+O que ela quer na verdade?
+A) Elogiar a qualidade do seu áudio
+B) Pedir o microfone emprestado
+C) Pedir para você falar mais alto
+D) Avisar que tem algo errado com o seu microfone
+Responda APENAS com a letra da alternativa, sem explicação, sem comentário e sem markdown.";D;

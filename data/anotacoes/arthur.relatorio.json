@@ -1,0 +1,262 @@
+{
+ "conjunto": {
+  "nome": "recado",
+  "versao": "1.1.0",
+  "impressao": "sha256:fbebae872b6b4f21354f89926872d0d217b51a44a1c205daea2f529f5c7cf915"
+ },
+ "planilha": "arthur.csv",
+ "anotados": 160,
+ "total": 160,
+ "concordancia": 0.94375,
+ "tarefas": [
+  {
+   "tarefa": "compromisso",
+   "total": 20,
+   "anotados": 20,
+   "concordam": 16,
+   "kappa": null,
+   "concordancia": 0.8
+  },
+  {
+   "tarefa": "valor",
+   "total": 20,
+   "anotados": 20,
+   "concordam": 20,
+   "kappa": null,
+   "concordancia": 1.0
+  },
+  {
+   "tarefa": "intencao",
+   "total": 20,
+   "anotados": 20,
+   "concordam": 19,
+   "kappa": 0.9426934097421203,
+   "concordancia": 0.95
+  },
+  {
+   "tarefa": "resposta",
+   "total": 20,
+   "anotados": 20,
+   "concordam": 20,
+   "kappa": 1.0,
+   "concordancia": 1.0
+  },
+  {
+   "tarefa": "pedido",
+   "total": 20,
+   "anotados": 20,
+   "concordam": 20,
+   "kappa": 1.0,
+   "concordancia": 1.0
+  },
+  {
+   "tarefa": "data_relativa",
+   "total": 20,
+   "anotados": 20,
+   "concordam": 18,
+   "kappa": null,
+   "concordancia": 0.9
+  },
+  {
+   "tarefa": "quem",
+   "total": 20,
+   "anotados": 20,
+   "concordam": 20,
+   "kappa": null,
+   "concordancia": 1.0
+  },
+  {
+   "tarefa": "contagem",
+   "total": 20,
+   "anotados": 20,
+   "concordam": 18,
+   "kappa": null,
+   "concordancia": 0.9
+  }
+ ],
+ "divergencias": [
+  {
+   "id": "compromisso-01",
+   "resposta": "{\"data\": \"2026-03-19\", \"hora\": \"15:00\"}",
+   "extraido": {
+    "data": "2026-03-19",
+    "hora": "15:00"
+   },
+   "gabarito": "{\"data\": \"2026-03-12\", \"hora\": \"15:00\"}",
+   "pega": "\"qui q vem\" é quinta que vem, e o horário vem colado no número"
+  },
+  {
+   "id": "compromisso-05",
+   "resposta": "{\"data\": \"2026-03-03\", \"hora\": \"14:00\"}",
+   "extraido": {
+    "data": "2026-03-03",
+    "hora": "14:00"
+   },
+   "gabarito": "{\"data\": \"2026-02-03\", \"hora\": \"14:00\"}",
+   "pega": "o mês muda, o dia é número solto"
+  },
+  {
+   "id": "compromisso-09",
+   "resposta": "{\"data\": \"2026-01-10\", \"data\": \"07:30\"}",
+   "extraido": null,
+   "gabarito": "{\"data\": \"2026-01-10\", \"hora\": \"07:30\"}",
+   "pega": "\"7 e meia\" sem \"h\", e é o \"cedinho\" que diz que é de manhã"
+  },
+  {
+   "id": "compromisso-10",
+   "resposta": "{\"data\": \"2026-01-19\", \"hora\": \"16:00\"}",
+   "extraido": {
+    "data": "2026-01-19",
+    "hora": "16:00"
+   },
+   "gabarito": "{\"data\": \"2026-01-12\", \"hora\": \"16:00\"}",
+   "pega": "\"4 da tarde\" precisa virar 16:00"
+  },
+  {
+   "id": "intencao-03",
+   "resposta": "desabafo",
+   "extraido": "desabafo",
+   "gabarito": "reclamacao",
+   "pega": "sem xingamento nenhum, mas é reclamação"
+  },
+  {
+   "id": "data-06",
+   "resposta": "2026-07-13",
+   "extraido": "2026-07-13",
+   "gabarito": "2026-07-06",
+   "pega": "hoje é sábado, então a segunda está a dois dias"
+  },
+  {
+   "id": "data-10",
+   "resposta": "2026-02-21",
+   "extraido": "2026-02-21",
+   "gabarito": "2026-02-14",
+   "pega": "pela regra do prompt é amanhã, e não daqui a oito dias"
+  },
+  {
+   "id": "contagem-08",
+   "resposta": "3",
+   "extraido": 3.0,
+   "gabarito": "1",
+   "pega": "a resposta é o resto da divisão, não o quociente"
+  },
+  {
+   "id": "contagem-13",
+   "resposta": "140",
+   "extraido": 140.0,
+   "gabarito": "160",
+   "pega": "\"metade disso\" é a metade de terça, não de segunda"
+  }
+ ],
+ "observacoes": [
+  {
+   "id": "compromisso-08",
+   "observacao": "A hora pode ser da manhã ou da noite.",
+   "resposta": "{\"data\": \"2026-12-01\", \"hora\": \"08:00\"}",
+   "gabarito": "{\"data\": \"2026-12-01\", \"hora\": \"08:00\"}"
+  },
+  {
+   "id": "compromisso-09",
+   "observacao": "A hora pode ser da manhã ou da noite.",
+   "resposta": "{\"data\": \"2026-01-10\", \"data\": \"07:30\"}",
+   "gabarito": "{\"data\": \"2026-01-10\", \"hora\": \"07:30\"}"
+  },
+  {
+   "id": "compromisso-16",
+   "observacao": "Totalmente ambíguo, não é possível saber se se trata de uma consulta que já foi (semana passada) ou que ainda vai ser",
+   "resposta": "{\"data\": \"2026-08-11\", \"hora\": \"13:30\"}",
+   "gabarito": "{\"data\": \"2026-08-11\", \"hora\": \"13:30\"}"
+  },
+  {
+   "id": "valor-08",
+   "observacao": "Deduz-se que cobra o proporcional da meia hora",
+   "resposta": "52.5",
+   "gabarito": "52.5"
+  },
+  {
+   "id": "valor-19",
+   "observacao": "Chiclete caro da peste",
+   "resposta": "11.88",
+   "gabarito": "11.88"
+  },
+  {
+   "id": "intencao-01",
+   "observacao": "A mensagem é um spam, mas dizer que a intenção em si é um spam não parece fazer muito sentido",
+   "resposta": "spam",
+   "gabarito": "spam"
+  },
+  {
+   "id": "intencao-09",
+   "observacao": "A mensagem é um spam, mas dizer que a intenção em si é um spam não parece fazer muito sentido",
+   "resposta": "spam",
+   "gabarito": "spam"
+  },
+  {
+   "id": "intencao-20",
+   "observacao": "A mensagem é um spam, mas dizer que a intenção em si é um spam não parece fazer muito sentido",
+   "resposta": "spam",
+   "gabarito": "spam"
+  },
+  {
+   "id": "resposta-20",
+   "observacao": "Aquele \"talvez\" que tá mais pra \"recusou\" kkkk",
+   "resposta": "talvez",
+   "gabarito": "talvez"
+  },
+  {
+   "id": "pedido-08",
+   "observacao": "\"De forma educada\" é muito forte kkkk",
+   "resposta": "B",
+   "gabarito": "B"
+  },
+  {
+   "id": "pedido-15",
+   "observacao": "Não necessariamente que elogie, mas que dê a opinião sobre o que achou",
+   "resposta": "C",
+   "gabarito": "C"
+  },
+  {
+   "id": "data-14",
+   "observacao": "O mais comum seria dizer \"amanhã\" nesse caso",
+   "resposta": "2026-08-09",
+   "gabarito": "2026-08-09"
+  },
+  {
+   "id": "data-15",
+   "observacao": "Na verdade, a prova está em algum dia do intervalo 2026-11-09 a 2026-11-13 (considerando-se que provavelmente não ocorre no sábado e domingo). Foi escolhido o valor final pois é EXATAMENTE 3 semanas do dia da mensagem",
+   "resposta": "2026-11-13",
+   "gabarito": "2026-11-13"
+  },
+  {
+   "id": "quem-03",
+   "observacao": "Meio confuso",
+   "resposta": "Gabriel",
+   "gabarito": "Gabriel"
+  },
+  {
+   "id": "quem-19",
+   "observacao": "Nunca vi Hugo sem H! Kkkk",
+   "resposta": "Vânia",
+   "gabarito": "Vânia"
+  },
+  {
+   "id": "contagem-08",
+   "observacao": "Considerando que \"eu\" é uma das 3 pessoas, mas isso é duvidoso. Quando sobra somente uma, não é comum chamar de \"resto\". Seria mais plausível \"comi a que sobrou\". Esse aqui é BEM ambíguo.",
+   "resposta": "3",
+   "gabarito": "1"
+  },
+  {
+   "id": "contagem-13",
+   "observacao": "\"metade disso\" é provavelmente referente ao \"40 flexões\", mas é razoavelmente ambíguo",
+   "resposta": "140",
+   "gabarito": "160"
+  },
+  {
+   "id": "contagem-15",
+   "observacao": "A pergunta é \"quantos minutos por quilômetro a pessoa correu\", mas não se corre minutos, e sim quilômetros. O mais apropriado é \"quantos quilômetros por minuto a pessoa correu\"",
+   "resposta": "6",
+   "gabarito": "6"
+  }
+ ],
+ "pendentes": []
+}

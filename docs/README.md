@@ -6,7 +6,7 @@ O [README](../README.md) apresenta o projeto e os resultados. Estes documentos d
 |---|---|---|
 | [arquitetura.md](arquitetura.md) | quem vai mexer no código | módulos, fluxo de dados, decisões de projeto |
 | [formatos.md](formatos.md) | quem produz ou consome arquivos | esquemas do conjunto, da rodada, do lote, do JSON do site e do CSV |
-| [conjunto.md](conjunto.md) | quem vai escrever ou corrigir itens | campos por tarefa, regras de validação, versionamento |
+| [conjunto.md](conjunto.md) | quem vai escrever ou corrigir itens | campos por tarefa, regras de validação, segundo anotador e concordância, versionamento |
 | [operacao.md](operacao.md) | quem vai rodar modelos ou publicar | execução, retomada, lotes, importação, build e deploy |
 | [plugins.md](plugins.md) | quem quer novos tipos de resposta ou tarefas | interface `Avaliador`, registro e carga de plugins |
 
