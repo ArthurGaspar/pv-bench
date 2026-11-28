@@ -3,20 +3,28 @@
     python -m bench.lote lotes/exemplo.json
     python -m bench.lote lotes/exemplo.json --so-validar   # confere a especificação e para
     python -m bench.lote lotes/exemplo.json --do-zero      # ignora parciais
+    python -m bench.lote lotes/exemplo.json --apenas qwen3 # só os modelos cujo nome contém "qwen3"
 
 Especificação (JSON):
 
     {
       "esquema": 1,
       "tarefas": ["valor", "contagem"],          # opcional; sem ela, o conjunto todo
-      "padrao": {"paralelo": 1, "max_tokens": 200},
+      "padrao": {"paralelo": 1, "max_tokens": 200, "temperatura": 0.7, "execucoes": 3},
       "plugins": ["meu_pacote.avaliadores"],     # opcional
       "modelos": [
         "ollama/qwen2.5:7b",
         {"modelo": "openai/gpt-4o-mini", "paralelo": 4},
+        {"modelo": "gemini/gemini-2.5-flash", "intervalo": 6},
+        {"modelo": "ollama/qwen3", "extra": {"think": false}},
         {"modelo": "ollama/llama3.1:8b", "api_base": "http://outra-maquina:11434"}
       ]
     }
+
+Opções, no `padrao` ou por modelo: `paralelo`, `max_tokens`, `api_base`,
+`temperatura` (padrão 0), `execucoes` (repetições, padrão 1), `intervalo`
+(segundos mínimos entre chamadas, para limites de planos gratuitos) e `extra`
+(repassado ao LiteLLM como está).
 
 Um modelo que falha não derruba o lote: os outros seguem, e o resumo no fim
 diz o que faltou. Cada modelo tem checkpoint próprio, então rodar o mesmo lote
@@ -31,11 +39,11 @@ import traceback
 from pathlib import Path
 
 from .dataset import Conjunto, carregar_conjunto
-from .esquema import migrar_rodada, nome_arquivo
-from .run import MAX_TOKENS, SAIDA, executar, filtrar
+from .esquema import falha_do_provedor, migrar_rodada, nome_arquivo
+from .run import MAX_TOKENS, SAIDA, carregar_env, executar, filtrar
 
 ESQUEMA_LOTE = 1
-OPCOES = {"paralelo": int, "max_tokens": int, "api_base": str}
+OPCOES = {"paralelo": int, "max_tokens": int, "api_base": str, "execucoes": int, "temperatura": float, "intervalo": float, "extra": dict}
 
 
 def conferir_spec(spec) -> list[str]:
@@ -82,16 +90,23 @@ def _conferir_opcoes(opcoes) -> list[str]:
         tipo = OPCOES.get(chave)
         if tipo is None:
             erros.append(f"opção desconhecida {chave!r}")
-        elif not isinstance(valor, tipo) or isinstance(valor, bool):
+        elif isinstance(valor, bool) or not isinstance(valor, (int, float) if tipo is float else tipo):
             erros.append(f"{chave} deveria ser {tipo.__name__}")
         elif tipo is int and valor < 1:
             erros.append(f"{chave} deveria ser pelo menos 1")
+        elif chave == "temperatura" and not 0 <= valor <= 2:
+            erros.append("temperatura deveria estar entre 0 e 2")
+        elif chave == "intervalo" and valor < 0:
+            erros.append("intervalo não pode ser negativo")
     return erros
 
 
 def planejar(spec: dict) -> list[dict]:
     """Uma entrada por modelo, com as opções padrão já aplicadas."""
-    padrao = {"paralelo": 1, "max_tokens": MAX_TOKENS, "api_base": None, **spec.get("padrao", {})}
+    padrao = {
+        "paralelo": 1, "max_tokens": MAX_TOKENS, "api_base": None, "execucoes": 1, "temperatura": 0.0, "intervalo": 0.0, "extra": None,
+        **spec.get("padrao", {}),
+    }
     plano = []
     for entrada in spec["modelos"]:
         entrada = {"modelo": entrada} if isinstance(entrada, str) else entrada
@@ -99,9 +114,9 @@ def planejar(spec: dict) -> list[dict]:
     return plano
 
 
-def pronto(modelo: str, conjunto: Conjunto, itens: list[dict]) -> bool:
-    """Já existe resultado deste modelo, com os prompts atuais, cobrindo os itens pedidos?"""
-    arquivo = SAIDA / nome_arquivo(modelo)
+def pronto(modelo: str, conjunto: Conjunto, itens: list[dict], execucao: int = 1) -> bool:
+    """Já existe resultado desta execução do modelo, com os prompts atuais, cobrindo os itens pedidos?"""
+    arquivo = SAIDA / nome_arquivo(modelo, execucao)
     if not arquivo.exists():
         return False
     try:
@@ -110,8 +125,8 @@ def pronto(modelo: str, conjunto: Conjunto, itens: list[dict]) -> bool:
         return False
     if (r.get("conjunto") or {}).get("impressao") != conjunto.impressao:
         return False
-    # Resposta vazia com erro é falha do provedor, não resposta: não conta como pronto.
-    ok = {x["id"] for x in r.get("respostas", []) if x.get("bruto") or not x.get("erro_formato")}
+    # Falha do provedor não é resposta: não conta como pronto.
+    ok = {x["id"] for x in r.get("respostas", []) if not falha_do_provedor(x)}
     return {i["id"] for i in itens} <= ok
 
 
@@ -121,6 +136,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--so-validar", action="store_true", help="confere a especificação e o conjunto, sem chamar modelo")
     parser.add_argument("--do-zero", action="store_true", help="ignora respostas parciais de execuções interrompidas")
     parser.add_argument("--pular-prontos", action="store_true", help="não refaz modelos com resultado completo e atual")
+    parser.add_argument("--apenas", nargs="+", metavar="TRECHO", help="roda só os modelos cujo nome contém algum destes trechos")
     args = parser.parse_args(argv)
 
     try:
@@ -136,45 +152,61 @@ def main(argv: list[str] | None = None) -> int:
     conjunto = carregar_conjunto(plugins=spec.get("plugins"))
     itens = filtrar(conjunto.itens, spec.get("tarefas"))
     plano = planejar(spec)
+    if args.apenas:
+        plano = [p for p in plano if any(trecho in p["modelo"] for trecho in args.apenas)]
+        if not plano:
+            print(f"nenhum modelo de {args.spec.name} contém {', '.join(args.apenas)}", file=sys.stderr)
+            return 2
     print(f"Lote {args.spec.name}: {len(plano)} modelo(s), {len(itens)} itens do conjunto {conjunto.nome} {conjunto.versao}")
     for p in plano:
-        print(f"  {p['modelo']:36s} paralelo {p['paralelo']}, max_tokens {p['max_tokens']}")
+        print(
+            f"  {p['modelo']:36s} {p['execucoes']}x, temperatura {p['temperatura']}, "
+            f"paralelo {p['paralelo']}, max_tokens {p['max_tokens']}" + (f", intervalo {p['intervalo']}s" if p["intervalo"] else "")
+        )
     if args.so_validar:
         return 0
+    carregar_env()
 
     resumo: list[tuple[str, str]] = []
+    esperadas = sum(p["execucoes"] for p in plano)
+    interrompido = False
     for p in plano:
         modelo = p["modelo"]
-        print(f"\n  {modelo}")
-        if args.pular_prontos and pronto(modelo, conjunto, itens):
-            print("    já tem resultado completo com os prompts atuais; pulando")
-            resumo.append((modelo, "pulado"))
-            continue
-        try:
-            r = executar(
-                modelo, conjunto, itens,
-                paralelo=p["paralelo"], max_tokens=p["max_tokens"], api_base=p["api_base"], do_zero=args.do_zero,
-            )
-        except KeyboardInterrupt:
-            print("\nInterrompido. Rode o mesmo lote para retomar; as respostas obtidas ficaram salvas.")
-            resumo.append((modelo, "interrompido"))
+        for execucao in range(1, p["execucoes"] + 1):
+            rotulo = modelo if p["execucoes"] == 1 else f"{modelo} #{execucao}"
+            print(f"\n  {rotulo}")
+            if args.pular_prontos and pronto(modelo, conjunto, itens, execucao):
+                print("    já tem resultado completo com os prompts atuais; pulando")
+                resumo.append((rotulo, "pulado"))
+                continue
+            try:
+                r = executar(
+                    modelo, conjunto, itens,
+                    paralelo=p["paralelo"], max_tokens=p["max_tokens"], api_base=p["api_base"], do_zero=args.do_zero,
+                    execucao=execucao, temperatura=p["temperatura"], intervalo=p["intervalo"], extra=p["extra"],
+                )
+            except KeyboardInterrupt:
+                print("\nInterrompido. Rode o mesmo lote para retomar; as respostas obtidas ficaram salvas.")
+                resumo.append((rotulo, "interrompido"))
+                interrompido = True
+                break
+            except Exception as e:  # noqa: BLE001 - um modelo quebrado não derruba os outros
+                traceback.print_exc()
+                resumo.append((rotulo, f"falhou: {type(e).__name__}: {e}"))
+                break  # as outras execuções do mesmo modelo falhariam do mesmo jeito
+            falhas = sum(1 for x in r["respostas"] if falha_do_provedor(x))
+            certos = sum(x["acertou"] for x in r["respostas"])
+            estado = f"{certos}/{len(itens)} acertos"
+            if falhas:
+                estado += f", {falhas} sem resposta do provedor (rode o lote de novo para refazer só essas)"
+            resumo.append((rotulo, estado))
+        if interrompido:
             break
-        except Exception as e:  # noqa: BLE001 - um modelo quebrado não derruba os outros
-            traceback.print_exc()
-            resumo.append((modelo, f"falhou: {type(e).__name__}: {e}"))
-            continue
-        falhas = sum(1 for x in r["respostas"] if not x["bruto"] and x["erro_formato"])
-        certos = sum(x["acertou"] for x in r["respostas"])
-        estado = f"{certos}/{len(itens)} acertos"
-        if falhas:
-            estado += f", {falhas} sem resposta do provedor (rode o lote de novo para refazer só essas)"
-        resumo.append((modelo, estado))
 
     print("\nResumo")
-    for modelo, estado in resumo:
-        print(f"  {modelo:36s} {estado}")
-    return 0 if all(not e.startswith(("falhou", "interrompido")) for _, e in resumo) and len(resumo) == len(plano) else 1
-
+    for rotulo, estado in resumo:
+        print(f"  {rotulo:40s} {estado}")
+    return 0 if all(not e.startswith(("falhou", "interrompido")) for _, e in resumo) and len(resumo) == esperadas else 1
 
 if __name__ == "__main__":
     raise SystemExit(main())

@@ -24,12 +24,25 @@ python -m bench.run --tarefas valor contagem          # rodada parcial; fica for
 | `--tarefas` | todas | limita a execução a essas tarefas |
 | `--paralelo N` | 1 | chamadas simultâneas por modelo |
 | `--max-tokens` | 200 | limite de tokens da resposta |
+| `--temperatura` | 0 | temperatura de amostragem; acima de zero para medir variação |
+| `--execucoes N` | 1 | repetições por modelo, cada uma em arquivo e checkpoint próprios |
+| `--intervalo S` | 0 | segundos mínimos entre o início de duas chamadas (limites por minuto de planos gratuitos) |
 | `--do-zero` | desligado | descarta o parcial e recomeça |
 | `--plugins` | nenhum | módulos extras ([plugins.md](plugins.md)) |
 
-Toda chamada usa temperatura 0, uma tentativa por item, timeout de 180 s. Ao terminar um modelo do Ollama, o harness pede para descarregá-lo da memória antes do próximo.
+Cada chamada tem timeout de 180 s e até duas novas tentativas, após 10 s e 30 s, quando a falha é passageira (429 por limite de pedidos, timeout, provedor fora do ar); chave inválida ou modelo inexistente falham na hora. O tempo registrado é o da tentativa que deu certo. Ao terminar um modelo do Ollama, o harness pede para descarregá-lo da memória antes do próximo.
 
-O resultado vai para `data/resultados/<modelo>.json` e **substitui** a rodada anterior do mesmo modelo.
+O resultado vai para `data/resultados/<modelo>.json` (execução 1) ou `<modelo>__e<N>.json` (execução N) e **substitui** a rodada anterior da mesma execução do mesmo modelo.
+
+### Repetições e variação
+
+Com `--execucoes 3 --temperatura 0.7`, cada modelo responde o conjunto três vezes, de forma independente. O build junta as execuções completas de um modelo numa linha do placar com:
+
+- `acertos`: a média entre execuções, e `acertosPorExecucao`;
+- `desvio`: o desvio-padrão amostral dos acertos entre execuções (variação de amostragem do modelo);
+- `ic95`: o intervalo de 95% da taxa de acerto por bootstrap sobre os itens (2000 reamostras, semente fixa), usando a taxa média de cada item entre as execuções. Mede a incerteza por o conjunto ser uma amostra finita de itens.
+
+São fontes de incerteza diferentes; no artigo, reporte as duas. As páginas de respostas mostram a execução 1.
 
 ### Interrupção e retomada
 
@@ -46,6 +59,7 @@ Se a rodada termina com falhas de provedor, o arquivo final é gravado com essas
 ```powershell
 python -m bench.lote lotes/exemplo.json --so-validar     # confere spec e conjunto, sem chamar modelo
 python -m bench.lote lotes/exemplo.json                  # roda todos
+python -m bench.lote lotes/exemplo.json --apenas qwen3   # só os modelos cujo nome contém "qwen3"
 python -m bench.lote lotes/exemplo.json --pular-prontos  # pula quem já tem rodada completa com os prompts atuais
 python -m bench.lote lotes/exemplo.json --do-zero        # ignora parciais
 ```

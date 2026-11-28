@@ -52,6 +52,23 @@ Os testes acrescentam regras sobre o conjunto como um todo:
 
 Rode `python -m pytest -q` depois de qualquer edição.
 
+## Segundo anotador e concordância
+
+Para medir se o gabarito é mesmo inequívoco, outra pessoa responde os itens às cegas e a resposta dela é comparada com o gabarito por `bench/anotacao.py`.
+
+```powershell
+python -m bench.anotacao exportar data/anotacoes/<anotador>.csv
+python -m bench.anotacao concordancia data/anotacoes/<anotador>.csv --json data/anotacoes/<anotador>.relatorio.json
+```
+
+- A planilha tem as colunas `id`, `tarefa`, `prompt`, `resposta` e `observacao`. O `prompt` é exatamente o texto que o modelo recebe; não há gabarito nem `pega`. A ordem é embaralhada com semente fixa (`--semente`, padrão 7), para que itens da mesma tarefa não fiquem juntos.
+- O anotador preenche `resposta` como se fosse o modelo e usa `observacao` quando achar o item ambíguo. Respostas em branco ficam fora do cálculo. O CSV pode voltar com vírgula ou ponto e vírgula (o Excel em português salva com `;`).
+- Cada resposta é corrigida pelo mesmo avaliador dos modelos, com a extração tolerante: "acho que é a C" conta como C. A concordância mede compreensão, não formato.
+- O relatório traz a concordância bruta por tarefa e no total, e o kappa de Cohen nas tarefas de rótulo fechado (`intencao`, `resposta`, `pedido`). Nas de resposta aberta o acerto ao acaso é desprezível e o kappa coincidiria com a concordância bruta.
+- `exportar` não sobrescreve uma planilha existente sem `--substituir`.
+
+As planilhas preenchidas e os relatórios ficam versionados em `data/anotacoes/`, porque são dados do artigo. Cada divergência e cada observação vai para a adjudicação: se o gabarito estava errado, corrija `gabarito` ou `pega` (a impressão não muda); se o item é ambíguo, reescreva ou remova o item (a impressão muda, e as rodadas precisam ser refeitas). Reporte a concordância medida antes da adjudicação.
+
 ## Mudanças e suas consequências
 
 | Mudança | Impressão muda? | Rodadas existentes |

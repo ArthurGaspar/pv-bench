@@ -1,4 +1,4 @@
-import { carregar, nomeCurto } from "./dados";
+import { carregar, decimal, nomeCurto, pct } from "./dados";
 import { Vazio, useDados } from "./ui";
 
 export function Metodo() {
@@ -72,14 +72,23 @@ npm run dev`}</pre>
         <h2>03. Limites</h2>
         <ul>
           <li>
-            <b>{dados.itens.length} itens manuais.</b> Cada item vale{" "}
+            <b>{dados.itens.length} itens.</b> Cada item vale{" "}
             {(100 / dados.itens.length).toFixed(2).replace(".", ",")} pontos
-            percentuais. Diferenças pequenas não sustentam um ranking geral.
+            percentuais. Diferenças pequenas não sustentam um ranking geral;
+            compare os intervalos de 95% no registro abaixo.
           </li>
-          <li>
-            <b>Uma tentativa, temperatura zero.</b> Não há repetição para
-            estimar a variação entre execuções.
-          </li>
+          {dados.placar.some((p) => p.execucoes > 1) ? (
+            <li>
+              <b>Poucas execuções.</b> Cada modelo foi rodado no máximo{" "}
+              {Math.max(...dados.placar.map((p) => p.execucoes))} vezes; o
+              desvio entre execuções é uma estimativa grosseira.
+            </li>
+          ) : (
+            <li>
+              <b>Uma tentativa por item.</b> Não há repetição para estimar a
+              variação entre execuções.
+            </li>
+          )}
           <li>
             <b>Mensagens sintéticas.</b> O conjunto não amostra conversas reais,
             regiões, faixas etárias ou variedades do português de forma
@@ -111,6 +120,9 @@ npm run dev`}</pre>
                 <th>Modelo</th>
                 <th>Data da rodada</th>
                 <th>Origem</th>
+                <th className="num">Execuções</th>
+                <th className="num">Temperatura</th>
+                <th className="num">IC 95%</th>
                 <th className="num">Duração</th>
               </tr>
             </thead>
@@ -124,6 +136,15 @@ npm run dev`}</pre>
                     })}
                   </td>
                   <td>{p.origem === "importado" ? "Importada" : "Local"}</td>
+                  <td className="num mono">{p.execucoes}</td>
+                  <td className="num mono">
+                    {p.temperatura === null || p.temperatura === undefined
+                      ? "-"
+                      : decimal(p.temperatura)}
+                  </td>
+                  <td className="num mono">
+                    {pct(p.ic95[0], 1)}–{pct(p.ic95[1], 1)}
+                  </td>
                   <td className="num mono">
                     {p.segundos === null ? "-" : `${Math.round(p.segundos)} s`}
                   </td>
@@ -132,7 +153,9 @@ npm run dev`}</pre>
             </tbody>
           </table>
           <p className="peq rodape-tabela">
-            Horário de Brasília. Conjunto {dados.conjunto.nome}{" "}
+            Horário de Brasília; a data é a da execução mais recente e a
+            duração é a média por execução. O IC 95% vem de bootstrap sobre os
+            itens. Conjunto {dados.conjunto.nome}{" "}
             {dados.conjunto.versao}. Dados montados em{" "}
             {new Date(dados.geradoEm).toLocaleString("pt-BR", {
               timeZone: "America/Sao_Paulo",

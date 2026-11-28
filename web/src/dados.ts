@@ -20,9 +20,18 @@ export interface Item {
 interface LinhaPlacar {
   modelo: string;
   rodadoEm: string;
+  /** Média por execução. */
   segundos: number | null;
   origem: "local" | "importado";
+  temperatura: number | null;
+  execucoes: number;
+  /** Média entre execuções; inteiro quando há uma só. */
   acertos: number;
+  acertosPorExecucao: number[];
+  /** Desvio-padrão dos acertos entre execuções; null com uma execução. */
+  desvio: number | null;
+  /** IC de 95% da taxa de acerto, por bootstrap sobre os itens. */
+  ic95: [number, number];
   total: number;
   formatoOk: number;
   segundosPorItem: number | null;
@@ -30,6 +39,8 @@ interface LinhaPlacar {
 
 export interface Resposta {
   modelo: string;
+  /** As páginas mostram uma execução por modelo, normalmente a 1. */
+  execucao: number;
   id: string;
   task: string;
   bruto: string;
@@ -87,6 +98,16 @@ export const segundosTexto = (s: number | null, casas = 1) =>
 export const pct = (parte: number, total: number) =>
   total ? `${Math.round((parte / total) * 100)}%` : "-";
 
+export const decimal = (x: number, casas = 1) =>
+  x.toFixed(casas).replace(".", ",");
+
+/** "± 1,2 p.p." a partir do desvio em itens; vazio sem repetições. */
+export const desvioTexto = (desvio: number | null, total: number) =>
+  desvio === null || !total ? "" : `± ${decimal((desvio / total) * 100)} p.p.`;
+
+export const repetido = (dados: Benchmark) =>
+  dados.placar.some((p) => p.execucoes > 1);
+
 export const CORES = [
   "var(--c-1)",
   "var(--c-2)",
@@ -116,6 +137,7 @@ export function baixarCSV(itens: Item[], respostas: Resposta[]) {
       "mensagem",
       "gabarito",
       "modelo",
+      "execucao",
       "resposta",
       "extraido",
       "acertou",
@@ -132,6 +154,7 @@ export function baixarCSV(itens: Item[], respostas: Resposta[]) {
         i.mensagem,
         gabaritoTexto(i.gabarito),
         r.modelo,
+        r.execucao,
         r.bruto,
         JSON.stringify(r.extraido),
         r.acertou,

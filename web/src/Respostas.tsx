@@ -5,6 +5,7 @@ import {
   gabaritoTexto,
   linkRespostas,
   nomeCurto,
+  repetido,
   respostasPorItem,
   segundosTexto,
   type Item,
@@ -141,6 +142,7 @@ export function Respostas() {
         <p className="peq" role="status">
           {visiveis.length} de {dados.itens.length} mensagens{" "}
           {itemId && <>· item {itemId}</>}
+          {repetido(dados) && <> · respostas da execução 1</>}
         </p>
         <div className="linha">
           <a href="#/respostas">Limpar filtros</a>

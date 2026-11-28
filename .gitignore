@@ -12,3 +12,5 @@ web/public/data/
 # Respostas de execuções interrompidas, usadas para retomar
 data/resultados/.parcial/
 todo.txt
+# Chaves de API, lidas por bench.run e bench.lote; nunca versionar
+.env

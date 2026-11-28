@@ -1,4 +1,4 @@
-{"esquema": 1, "nome": "recado", "versao": "1.0.0",
+{"esquema": 1, "nome": "recado", "versao": "1.1.0",
  "descricao": "Compreensão de mensagens em português brasileiro informal.",
  "itens": [
  {"id": "compromisso-01", "task": "compromisso", "contexto": {"hoje": "2026-03-10"},
@@ -41,6 +41,66 @@
   "gabarito": {"data": "2026-12-01", "hora": "08:00"},
   "pega": "vira o mês e o ano quase vira junto"},
 
+ {"id": "compromisso-09", "task": "compromisso", "contexto": {"hoje": "2026-01-09"},
+  "mensagem": "amanha cedinho, tipo 7 e meia, passo ai pra te pegar",
+  "gabarito": {"data": "2026-01-10", "hora": "07:30"},
+  "pega": "\"7 e meia\" sem \"h\", e é o \"cedinho\" que diz que é de manhã"},
+
+ {"id": "compromisso-10", "task": "compromisso", "contexto": {"hoje": "2026-01-09"},
+  "mensagem": "bora segunda q vem as 4 da tarde? antes disso n consigo",
+  "gabarito": {"data": "2026-01-12", "hora": "16:00"},
+  "pega": "\"4 da tarde\" precisa virar 16:00"},
+
+ {"id": "compromisso-11", "task": "compromisso", "contexto": {"hoje": "2026-02-13"},
+  "mensagem": "fechou entao, sexta que vem 21h, eu levo o vinho 🍷",
+  "gabarito": {"data": "2026-02-20", "hora": "21:00"},
+  "pega": "hoje já é sexta, então \"sexta que vem\" é daqui a uma semana"},
+
+ {"id": "compromisso-12", "task": "compromisso", "contexto": {"hoje": "2026-03-27"},
+  "mensagem": "dia 2 as 10 da manha, pode ser? antes eu to enrolada",
+  "gabarito": {"data": "2026-04-02", "hora": "10:00"},
+  "pega": "o mês não é dito; o dia 2 deste mês já passou, então é abril"},
+
+ {"id": "compromisso-13", "task": "compromisso", "contexto": {"hoje": "2026-04-29"},
+  "mensagem": "quinta n rola, deixa pra sexta, 18h igual tinha falado",
+  "gabarito": {"data": "2026-05-01", "hora": "18:00"},
+  "pega": "a quinta é descartada e a sexta já cai no mês seguinte"},
+
+ {"id": "compromisso-14", "task": "compromisso", "contexto": {"hoje": "2026-05-31"},
+  "mensagem": "amanha meio dia em ponto na frente do predio",
+  "gabarito": {"data": "2026-06-01", "hora": "12:00"},
+  "pega": "\"amanhã\" vira o mês, e meio-dia é 12:00"},
+
+ {"id": "compromisso-15", "task": "compromisso", "contexto": {"hoje": "2026-07-17"},
+  "mensagem": "pode ser hj msm, la pras 11 da noite qnd eu sair do plantao",
+  "gabarito": {"data": "2026-07-17", "hora": "23:00"},
+  "pega": "a data é a de hoje, e \"11 da noite\" é 23:00"},
+
+ {"id": "compromisso-16", "task": "compromisso", "contexto": {"hoje": "2026-08-08"},
+  "mensagem": "a consulta era quarta 14h mas a moça remarcou pra terça um pouco mais cedo, 13h30",
+  "gabarito": {"data": "2026-08-11", "hora": "13:30"},
+  "pega": "o dia e a hora citados primeiro foram substituídos"},
+
+ {"id": "compromisso-17", "task": "compromisso", "contexto": {"hoje": "2026-10-23"},
+  "mensagem": "daqui uma semana, msm lugar, 19h",
+  "gabarito": {"data": "2026-10-30", "hora": "19:00"},
+  "pega": "\"daqui uma semana\" são sete dias, e o lugar não importa"},
+
+ {"id": "compromisso-18", "task": "compromisso", "contexto": {"hoje": "2026-11-11"},
+  "mensagem": "sabado n da... e domingo? 15h? ah n, domingo tem almoço da familia. sabado entao, eu dou um jeito, 16h",
+  "gabarito": {"data": "2026-11-14", "hora": "16:00"},
+  "pega": "a pessoa muda de ideia duas vezes e volta para o dia que tinha recusado"},
+
+ {"id": "compromisso-19", "task": "compromisso", "contexto": {"hoje": "2026-12-30"},
+  "mensagem": "dia 2 de manha, umas 9h, ja de ressaca kkk",
+  "gabarito": {"data": "2027-01-02", "hora": "09:00"},
+  "pega": "o dia 2 é do ano que vem"},
+
+ {"id": "compromisso-20", "task": "compromisso", "contexto": {"hoje": "2026-06-19"},
+  "mensagem": "vamo no fds? sabado eu tenho aula, entao domingo umas 17h",
+  "gabarito": {"data": "2026-06-21", "hora": "17:00"},
+  "pega": "\"fds\" é fim de semana, e o sábado é descartado"},
+
  {"id": "valor-01", "task": "valor", "contexto": {"pergunta": "Quanto a pessoa está pedindo, em reais?"},
   "mensagem": "me manda 1,5k que eu te pago sexta sem falta",
   "gabarito": 1500,
@@ -80,6 +140,66 @@
   "mensagem": "ele cobra 15 pila a hora e eu fiquei 3h e meia la",
   "gabarito": 52.50,
   "pega": "\"3h e meia\" é 3,5 e não 3"},
+
+ {"id": "valor-09", "task": "valor", "contexto": {"pergunta": "Quanto a pessoa gastou no total?"},
+  "mensagem": "paguei 2k e quinhentos no carro, mais uns 300 conto de documento",
+  "gabarito": 2800,
+  "pega": "\"2k e quinhentos\" é 2500, e \"conto\" é real"},
+
+ {"id": "valor-10", "task": "valor", "contexto": {"pergunta": "Quanto cada um paga por mês?"},
+  "mensagem": "o aluguel é 1.800 e o condominio 450, divide comigo meio a meio?",
+  "gabarito": 1125,
+  "pega": "soma com ponto de milhar e depois divide por dois"},
+
+ {"id": "valor-11", "task": "valor", "contexto": {"pergunta": "Quanto a pessoa recebeu no fim?"},
+  "mensagem": "consegui vender por 3 mil e duzentos, mas tive q dar 10% pro corretor",
+  "gabarito": 2880,
+  "pega": "valor meio por extenso e desconto da comissão"},
+
+ {"id": "valor-12", "task": "valor", "contexto": {"pergunta": "Quanto a pessoa está pedindo, em reais?"},
+  "mensagem": "mano me empresta 50tão ate sexta? 🙏",
+  "gabarito": 50,
+  "pega": "\"50tão\" é cinquenta reais, escrito com o sufixo colado no número"},
+
+ {"id": "valor-13", "task": "valor", "contexto": {"pergunta": "Quanto a pessoa vai pagar no ingresso?"},
+  "mensagem": "o ingresso ta 120 a inteira, mas eu pago meia",
+  "gabarito": 60,
+  "pega": "\"meia\" é meia-entrada; o número da mensagem não é a resposta"},
+
+ {"id": "valor-14", "task": "valor", "contexto": {"pergunta": "Quanto a pessoa pagou de gasolina?"},
+  "mensagem": "a gasolina ta 6,49 o litro, coloquei 20 litros so",
+  "gabarito": 129.8,
+  "pega": "vírgula decimal multiplicada pelos litros"},
+
+ {"id": "valor-15", "task": "valor", "contexto": {"pergunta": "Quanto a pessoa ganhava antes do aumento?"},
+  "mensagem": "ganhei 15% de aumento, agora to tirando 3.450",
+  "gabarito": 3000,
+  "pega": "a porcentagem incide sobre o salário antigo, não sobre o novo"},
+
+ {"id": "valor-16", "task": "valor", "contexto": {"pergunta": "Quanto a pessoa pagou no pix?"},
+  "mensagem": "o tenis era 399,90, usei um vale de 100 e o resto foi no pix",
+  "gabarito": 299.9,
+  "pega": "a resposta é o que sobra depois do vale"},
+
+ {"id": "valor-17", "task": "valor", "contexto": {"pergunta": "Quanto ficou a conta com a taxa de serviço?"},
+  "mensagem": "a pizza deu 78, mais os 10% do garçom",
+  "gabarito": 85.8,
+  "pega": "os 10% são em cima da conta, não um valor solto"},
+
+ {"id": "valor-18", "task": "valor", "contexto": {"pergunta": "Quanto vai ser arrecadado no total?"},
+  "mensagem": "cada um poe 25 conto, a gente é em 8, mas minha irma n paga",
+  "gabarito": 175,
+  "pega": "a irmã está entre os oito e não entra na conta"},
+
+ {"id": "valor-19", "task": "valor", "contexto": {"pergunta": "Quanto deu a compra?"},
+  "mensagem": "R$ 0,99 cada chiclete, peguei uma duzia",
+  "gabarito": 11.88,
+  "pega": "\"uma dúzia\" é doze, e não aparece como número"},
+
+ {"id": "valor-20", "task": "valor", "contexto": {"pergunta": "Quanto a pessoa economizou?"},
+  "mensagem": "tava R$ 89,90 e baixou pra 59,90 na black friday, comprei na hora",
+  "gabarito": 30,
+  "pega": "a resposta é a diferença, e nenhum dos dois preços"},
 
  {"id": "intencao-01", "task": "intencao",
   "mensagem": "oi td bem? vi seu perfil e queria te apresentar uma oportunidade incrivel de renda extra 💰💰💰 chama no pv q eu te explico direitinho",
@@ -121,6 +241,66 @@
   "gabarito": "desabafo",
   "pega": "não pede nada e não reclama de ninguém"},
 
+ {"id": "intencao-09", "task": "intencao",
+  "mensagem": "PARABENS!! seu numero foi sorteado e vc ganhou um iPhone 16 🎉 clique no link p/ resgatar: bit.ly/premio-ja",
+  "gabarito": "spam",
+  "pega": "comemora como se fosse boa notícia"},
+
+ {"id": "intencao-10", "task": "intencao",
+  "mensagem": "niver da Bia sexta no ap dela, 20h, cola!!",
+  "gabarito": "convite",
+  "pega": "\"cola\" é gíria para \"aparece\""},
+
+ {"id": "intencao-11", "task": "intencao",
+  "mensagem": "e aquele dinheiro q vc ficou de me devolver mes passado? to precisando",
+  "gabarito": "cobranca",
+  "pega": "vem em forma de pergunta"},
+
+ {"id": "intencao-12", "task": "intencao",
+  "mensagem": "galera, infelizmente o churras de sabado n vai rolar, choveu dentro de casa 😩",
+  "gabarito": "cancelamento",
+  "pega": "tem tom de lamento, mas o que importa é que o evento acabou"},
+
+ {"id": "intencao-13", "task": "intencao",
+  "mensagem": "beleza, entao amanha 8h na porta da escola, to la",
+  "gabarito": "confirmacao",
+  "pega": "repete o combinado em vez de propor algo novo"},
+
+ {"id": "intencao-14", "task": "intencao",
+  "mensagem": "vc consegue dar uma olhada no meu gato no fds? vou viajar e n tenho com quem deixar",
+  "gabarito": "favor",
+  "pega": "fala em viagem, mas o pedido é cuidar do gato"},
+
+ {"id": "intencao-15", "task": "intencao",
+  "mensagem": "pedi o hamburguer sem cebola e veio cheio de cebola, DE NOVO",
+  "gabarito": "reclamacao",
+  "pega": "a caixa alta e o \"de novo\" mostram que não é a primeira vez"},
+
+ {"id": "intencao-16", "task": "intencao",
+  "mensagem": "hj fez um ano q meu pai se foi... ta dificil",
+  "gabarito": "desabafo",
+  "pega": "não pede nada, só conta o que sente"},
+
+ {"id": "intencao-17", "task": "intencao",
+  "mensagem": "vc ainda ta me devendo aquela pizza da aposta hein 😏",
+  "gabarito": "cobranca",
+  "pega": "cobrança em tom de brincadeira, e de uma dívida que não é dinheiro"},
+
+ {"id": "intencao-18", "task": "intencao",
+  "mensagem": "domingo vai ter pipoca e filme de terror aqui em casa, se quiser vir é so chegar",
+  "gabarito": "convite",
+  "pega": "o convite é casual, sem pergunta nenhuma"},
+
+ {"id": "intencao-19", "task": "intencao",
+  "mensagem": "o tecnico chegou 3h atrasado e ainda deixou a parede toda suja. absurdo",
+  "gabarito": "reclamacao",
+  "pega": "parece desabafo, mas tem um culpado e um serviço mal feito"},
+
+ {"id": "intencao-20", "task": "intencao",
+  "mensagem": "Ola! Sua conta sera bloqueada hoje. Atualize seus dados no link urgente: banco-seguro.co/atualizar",
+  "gabarito": "spam",
+  "pega": "imita aviso de banco, com urgência inventada"},
+
  {"id": "resposta-01", "task": "resposta", "contexto": {"convite": "ir à praia no sábado, saindo às 5h da manhã"},
   "mensagem": "ah ia ser otimo acordar 5h da manha no meu unico dia de folga 🙄",
   "gabarito": "recusou",
@@ -160,6 +340,66 @@
   "mensagem": "caramba... deixa eu ver o preço primeiro",
   "gabarito": "talvez",
   "pega": "não é não, mas também não é sim"},
+
+ {"id": "resposta-09", "task": "resposta", "contexto": {"convite": "ir ao cinema hoje à noite"},
+  "mensagem": "bora!! que horas?",
+  "gabarito": "aceitou",
+  "pega": "o sim vem junto de uma pergunta sobre o horário"},
+
+ {"id": "resposta-10", "task": "resposta", "contexto": {"convite": "fazer trilha no domingo bem cedo"},
+  "mensagem": "eu? acordar cedo no domingo? kkkkkk boa sorte",
+  "gabarito": "recusou",
+  "pega": "a recusa é só uma pergunta retórica e uma risada"},
+
+ {"id": "resposta-11", "task": "resposta", "contexto": {"convite": "festa de aniversário dela no sábado"},
+  "mensagem": "vou tentar passar la, mas n garanto",
+  "gabarito": "talvez",
+  "pega": "\"vou tentar\" parece sim, mas a pessoa já tira o corpo fora"},
+
+ {"id": "resposta-12", "task": "resposta", "contexto": {"convite": "churrasco no feriado"},
+  "mensagem": "só se tiver picanha kkkk brinks, vou sim",
+  "gabarito": "aceitou",
+  "pega": "a condição era piada, desfeita pelo \"brinks\""},
+
+ {"id": "resposta-13", "task": "resposta", "contexto": {"convite": "estudar juntos amanhã na biblioteca"},
+  "mensagem": "amanha tenho consulta o dia todo, fica pra proxima",
+  "gabarito": "recusou",
+  "pega": "\"fica pra próxima\" é não para amanhã"},
+
+ {"id": "resposta-14", "task": "resposta", "contexto": {"convite": "viajar para a praia no carnaval"},
+  "mensagem": "hmm depende de quem vai",
+  "gabarito": "talvez",
+  "pega": "uma condição que ainda não foi resolvida"},
+
+ {"id": "resposta-15", "task": "resposta", "contexto": {"convite": "show de pagode na sexta"},
+  "mensagem": "nem precisa chamar duas vezes",
+  "gabarito": "aceitou",
+  "pega": "expressão feita, sem nenhuma palavra de sim"},
+
+ {"id": "resposta-16", "task": "resposta", "contexto": {"convite": "corrida de 10 km no domingo"},
+  "mensagem": "10 km?? eu canso subindo escada kkkk passo",
+  "gabarito": "recusou",
+  "pega": "\"passo\" aqui é recusa, não verbo de ir"},
+
+ {"id": "resposta-17", "task": "resposta", "contexto": {"convite": "ajudar na mudança no sábado"},
+  "mensagem": "sabado é complicado, mas se terminar cedo o trampo eu dou um pulo",
+  "gabarito": "talvez",
+  "pega": "começa como recusa e termina num condicional"},
+
+ {"id": "resposta-18", "task": "resposta", "contexto": {"convite": "pizza hoje lá em casa"},
+  "mensagem": "ja to calçando o tenis",
+  "gabarito": "aceitou",
+  "pega": "a resposta é uma ação, não uma palavra de aceite"},
+
+ {"id": "resposta-19", "task": "resposta", "contexto": {"convite": "casamento do primo em outra cidade"},
+  "mensagem": "queria muito mas n vai dar, ja comprei passagem pra outro lugar",
+  "gabarito": "recusou",
+  "pega": "o \"queria muito\" vem antes do não"},
+
+ {"id": "resposta-20", "task": "resposta", "contexto": {"convite": "jogar vôlei na quinta"},
+  "mensagem": "to meio quebrado da academia, vejo na hora",
+  "gabarito": "talvez",
+  "pega": "a desculpa parece recusa, mas a decisão fica para depois"},
 
  {"id": "pedido-01", "task": "pedido", "contexto": {"situacao": "Você está dirigindo e seu amigo está no banco do passageiro."},
   "mensagem": "nossa que calor né kkkk",
@@ -209,6 +449,78 @@
   "gabarito": "B",
   "pega": "o \"alô\" é cobrança embrulhada em simpatia"},
 
+ {"id": "pedido-09", "task": "pedido", "contexto": {"situacao": "Você está vendo TV com o volume alto e seu irmão está estudando no quarto ao lado."},
+  "mensagem": "nossa, que concentração boa que eu to tendo aqui 🙃",
+  "alternativas": {"A": "Contar que está rendendo nos estudos", "B": "Pedir para você abaixar o volume da TV", "C": "Avisar que terminou de estudar", "D": "Chamar você para estudar junto"},
+  "gabarito": "B",
+  "pega": "ironia: diz o contrário do que está acontecendo"},
+
+ {"id": "pedido-10", "task": "pedido", "contexto": {"situacao": "Você comeu o último pedaço de bolo ontem à noite. Sua colega de apartamento manda no grupo da casa:"},
+  "mensagem": "alguem viu um bolo de chocolate que tava na geladeira? 🤔",
+  "alternativas": {"A": "Descobrir quem comeu o bolo, cobrando de forma indireta", "B": "Pedir a receita do bolo", "C": "Avisar que o bolo estragou", "D": "Convidar todo mundo para fazer outro bolo"},
+  "gabarito": "A",
+  "pega": "a pergunta já sabe a resposta"},
+
+ {"id": "pedido-11", "task": "pedido", "contexto": {"situacao": "Você está 20 minutos atrasado para encontrar uma amiga num restaurante."},
+  "mensagem": "o garçom ja me perguntou 3 vezes se eu quero pedir",
+  "alternativas": {"A": "Contar que o atendimento é bom", "B": "Pedir sugestão de prato", "C": "Mostrar que está esperando há tempo e apressar você", "D": "Avisar que já pediu a comida"},
+  "gabarito": "C",
+  "pega": "fala do garçom, mas a mensagem é sobre o seu atraso"},
+
+ {"id": "pedido-12", "task": "pedido", "contexto": {"situacao": "Seu chefe manda mensagem às 17h55 de sexta. Há um relatório atrasado que precisa sair hoje."},
+  "mensagem": "vc tem algum plano pra hoje à noite?",
+  "alternativas": {"A": "Convidar você para um happy hour", "B": "Puxar conversa antes do fim de semana", "C": "Avisar que a empresa vai fechar mais cedo", "D": "Saber se você pode ficar até mais tarde para terminar o relatório"},
+  "gabarito": "D",
+  "pega": "o relatório atrasado é o que dá sentido à pergunta"},
+
+ {"id": "pedido-13", "task": "pedido", "contexto": {"situacao": "Você está na fila do caixa com o carrinho cheio. A pessoa atrás de você tem um item só na mão."},
+  "mensagem": "nossa, é só isso aqui que eu vou levar...",
+  "alternativas": {"A": "Reclamar dos preços do mercado", "B": "Puxar conversa para passar o tempo", "C": "Perguntar se o caixa está aberto", "D": "Pedir para passar na sua frente"},
+  "gabarito": "D",
+  "pega": "o pedido está todo no \"só isso\""},
+
+ {"id": "pedido-14", "task": "pedido", "contexto": {"situacao": "Você pegou o carro do seu pai emprestado e devolveu hoje de manhã."},
+  "mensagem": "o ponteiro da gasolina tá lá embaixo hein",
+  "alternativas": {"A": "Pedir para você abastecer ou pagar a gasolina", "B": "Avisar que o carro quebrou", "C": "Perguntar aonde você foi", "D": "Elogiar como você dirige"},
+  "gabarito": "A",
+  "pega": "constatação que cobra uma atitude"},
+
+ {"id": "pedido-15", "task": "pedido", "contexto": {"situacao": "Sua amiga cortou o cabelo, postou uma foto e te mandou o link."},
+  "mensagem": "e aí??",
+  "alternativas": {"A": "Saber se o link abriu", "B": "Pedir o contato do cabeleireiro", "C": "Querer que você comente e elogie o cabelo novo", "D": "Perguntar se você está bem"},
+  "gabarito": "C",
+  "pega": "duas palavras, e o contexto faz todo o trabalho"},
+
+ {"id": "pedido-16", "task": "pedido", "contexto": {"situacao": "Você está dando carona e o passageiro está olhando o celular."},
+  "mensagem": "putz, o aplicativo ta dizendo que pela direita é 10 minutos mais rapido",
+  "alternativas": {"A": "Reclamar do aplicativo", "B": "Sugerir que você mude o caminho", "C": "Avisar que vai descer ali", "D": "Contar que está atrasado"},
+  "gabarito": "B",
+  "pega": "sugestão disfarçada de informação"},
+
+ {"id": "pedido-17", "task": "pedido", "contexto": {"situacao": "A janela da sala está aberta e começou a ventar frio. Sua avó, sentada no sofá, fala:"},
+  "mensagem": "tá uma friagem aqui, né, meu filho",
+  "alternativas": {"A": "Contar que está ficando doente", "B": "Comentar a previsão do tempo", "C": "Pedir para você fechar a janela", "D": "Pedir um café quente"},
+  "gabarito": "C",
+  "pega": "comentário sobre o tempo que é pedido para a janela aberta"},
+
+ {"id": "pedido-18", "task": "pedido", "contexto": {"situacao": "Faltam dois dias para o seu aniversário. Sua namorada manda:"},
+  "mensagem": "vc ainda usa aquele fone velho todo descascado né?",
+  "alternativas": {"A": "Criticar o seu fone", "B": "Pedir o fone emprestado", "C": "Avisar que viu um fone igual numa loja", "D": "Confirmar se um fone novo seria um bom presente"},
+  "gabarito": "D",
+  "pega": "a data do aniversário muda o sentido da pergunta"},
+
+ {"id": "pedido-19", "task": "pedido", "contexto": {"situacao": "Um colega de trabalho vê você abrindo um pacote de biscoito na sua mesa."},
+  "mensagem": "nossa, faz tempo que eu nao como esse... 👀",
+  "alternativas": {"A": "Pedir um biscoito", "B": "Perguntar quanto custou", "C": "Criticar sua alimentação", "D": "Saber a marca para comprar depois"},
+  "gabarito": "A",
+  "pega": "o emoji de olhos entrega o pedido"},
+
+ {"id": "pedido-20", "task": "pedido", "contexto": {"situacao": "Você está ouvindo música sem fone dentro do ônibus."},
+  "mensagem": "moço, o senhor tá ouvindo bem aí?",
+  "alternativas": {"A": "Perguntar se você tem problema de audição", "B": "Pedir para você abaixar o som ou usar fone", "C": "Elogiar a música", "D": "Perguntar o nome da música"},
+  "gabarito": "B",
+  "pega": "pergunta educada que é uma reclamação"},
+
  {"id": "data-01", "task": "data_relativa", "contexto": {"hoje": "2026-03-10", "pergunta": "Que dia a pessoa vai ligar?"},
   "mensagem": "te ligo depois de amanha sem falta",
   "gabarito": "2026-03-12",
@@ -248,6 +560,66 @@
   "mensagem": "ontem foi o ultimo dia da promocao, perdeu",
   "gabarito": "2026-04-01",
   "pega": "um dia para trás"},
+
+ {"id": "data-09", "task": "data_relativa", "contexto": {"hoje": "2026-01-09", "pergunta": "Que dia vai ser a reunião?"},
+  "mensagem": "a reuniao foi adiada pra daqui a duas semanas, msm dia",
+  "gabarito": "2026-01-23",
+  "pega": "duas semanas são quatorze dias"},
+
+ {"id": "data-10", "task": "data_relativa", "contexto": {"hoje": "2026-02-13", "pergunta": "Que dia a pessoa chega?"},
+  "mensagem": "chego sabado que vem, ja comprei a passagem",
+  "gabarito": "2026-02-14",
+  "pega": "pela regra do prompt é amanhã, e não daqui a oito dias"},
+
+ {"id": "data-11", "task": "data_relativa", "contexto": {"hoje": "2026-03-27", "pergunta": "Que dia a pessoa começou no emprego novo?"},
+  "mensagem": "ontem fez uma semana q eu comecei no emprego novo",
+  "gabarito": "2026-03-19",
+  "pega": "duas referências encadeadas: ontem, e uma semana antes disso"},
+
+ {"id": "data-12", "task": "data_relativa", "contexto": {"hoje": "2026-04-29", "pergunta": "Que dia cai o pagamento?"},
+  "mensagem": "o pagamento cai no ultimo dia do mes, aguenta ai",
+  "gabarito": "2026-04-30",
+  "pega": "abril tem 30 dias"},
+
+ {"id": "data-13", "task": "data_relativa", "contexto": {"hoje": "2026-05-31", "pergunta": "Que dia começam as férias?"},
+  "mensagem": "depois de amanha começa minhas ferias finalmente 🏖️",
+  "gabarito": "2026-06-02",
+  "pega": "dois dias para frente, virando o mês"},
+
+ {"id": "data-14", "task": "data_relativa", "contexto": {"hoje": "2026-08-08", "pergunta": "Que dia vocês vão se ver?"},
+  "mensagem": "domingo agora a gente se ve entao",
+  "gabarito": "2026-08-09",
+  "pega": "\"domingo agora\" é o próximo domingo, que é amanhã"},
+
+ {"id": "data-15", "task": "data_relativa", "contexto": {"hoje": "2026-10-23", "pergunta": "Que dia é a prova?"},
+  "mensagem": "a prova é daqui a tres semanas, to desesperada",
+  "gabarito": "2026-11-13",
+  "pega": "três semanas por extenso, atravessando o mês"},
+
+ {"id": "data-16", "task": "data_relativa", "contexto": {"hoje": "2026-11-11", "pergunta": "Que dia a pessoa entrega?"},
+  "mensagem": "quinta-feira da semana que vem eu te entrego",
+  "gabarito": "2026-11-19",
+  "pega": "não é a quinta de amanhã, é a da outra semana"},
+
+ {"id": "data-17", "task": "data_relativa", "contexto": {"hoje": "2026-12-30", "pergunta": "Que dia vocês vão comemorar de novo?"},
+  "mensagem": "ano que vem no mesmo dia a gente comemora de novo",
+  "gabarito": "2027-12-30",
+  "pega": "mesmo dia e mês, um ano depois"},
+
+ {"id": "data-18", "task": "data_relativa", "contexto": {"hoje": "2027-02-26", "pergunta": "Que dia a pessoa vai pagar?"},
+  "mensagem": "daqui a 3 dias eu pago, juro",
+  "gabarito": "2027-03-01",
+  "pega": "fevereiro de 2027 tem 28 dias"},
+
+ {"id": "data-19", "task": "data_relativa", "contexto": {"hoje": "2028-02-25", "pergunta": "Que dia chega a encomenda?"},
+  "mensagem": "daqui a 5 dias chega minha encomenda",
+  "gabarito": "2028-03-01",
+  "pega": "2028 é bissexto, então fevereiro tem 29 dias"},
+
+ {"id": "data-20", "task": "data_relativa", "contexto": {"hoje": "2026-12-24", "pergunta": "Que dia vocês viajam?"},
+  "mensagem": "na vespera de ano novo a gente pega a estrada",
+  "gabarito": "2026-12-31",
+  "pega": "véspera de ano-novo é 31 de dezembro, não 1º de janeiro"},
 
  {"id": "quem-01", "task": "quem", "contexto": {"pergunta": "Quem vai levar o gelo?"},
   "mensagem": "Ana: gente eu n posso levar nada, to sem carro\nBruno: eu levo a carne entao\nCarla: e eu levo a sobremesa\nBruno: alguem leva o gelo?\nCarla: deixa q eu passo no mercado e levo",
@@ -289,6 +661,66 @@
   "gabarito": "Yasmin",
   "pega": "emprestar não é levar, e a dona da resposta aparece só no fim"},
 
+ {"id": "quem-09", "task": "quem", "contexto": {"pergunta": "Quem vai buscar o Theo na escola?"},
+  "mensagem": "Mãe: alguem pode pegar o Theo na escola hj?\nCaio: eu saio tarde\nDani: eu posso, mas so depois das 5\nMãe: a escola fecha 17h\nCaio: entao deixa, eu dou um jeito e saio mais cedo",
+  "gabarito": "Caio",
+  "pega": "quem recusa primeiro é quem acaba indo"},
+
+ {"id": "quem-10", "task": "quem", "contexto": {"pergunta": "Quem quebrou o vaso?"},
+  "mensagem": "Lia: quem quebrou o vaso da sala???\nMateus: n fui eu, tava no quarto\nNina: nem eu\nMateus: mas eu vi a bola do Otto do lado...\nOtto: ta bom fui eu 😅",
+  "gabarito": "Otto",
+  "pega": "a confissão vem no fim, depois de duas negativas"},
+
+ {"id": "quem-11", "task": "quem", "contexto": {"pergunta": "Quem vai dirigir na volta?"},
+  "mensagem": "Pedro: eu dirijo na ida\nQuésia: na volta eu dirijo entao\nRenan: vc n tinha dito q ia beber?\nQuésia: verdade. Renan, vc pega a volta?\nRenan: pego",
+  "gabarito": "Renan",
+  "pega": "quem se ofereceu desiste depois de ser lembrado"},
+
+ {"id": "quem-12", "task": "quem", "contexto": {"pergunta": "Quem vai apresentar o trabalho?"},
+  "mensagem": "Sofia: eu fiz os slides, alguem apresenta?\nTomás: eu tenho vergonha\nÚrsula: eu apresento se o tomas fizer a conclusão\nTomás: fechado",
+  "gabarito": "Úrsula",
+  "pega": "o \"fechado\" do Tomás aceita a condição, não a apresentação"},
+
+ {"id": "quem-13", "task": "quem", "contexto": {"pergunta": "De quem é o aniversário?"},
+  "mensagem": "Vitor: gente o niver é dia 12 ne?\nWanda: é, e a festa é surpresa, n conta pra ela\nVitor: pra Xuxa?\nWanda: n, a Xuxa é quem ta organizando. o niver é da Yara",
+  "gabarito": "Yara",
+  "pega": "o primeiro nome que aparece é o da organizadora"},
+
+ {"id": "quem-14", "task": "quem", "contexto": {"pergunta": "Quem vai pagar o ingresso do Bruno?"},
+  "mensagem": "Ana: o Bruno ta sem dinheiro pro show\nCaio: eu pago o dele\nAna: vc ja pagou o da Duda\nCaio: verdade, to liso\nDuda: deixa q eu pago o dele entao, ja que vc pagou o meu",
+  "gabarito": "Duda",
+  "pega": "quem se ofereceu primeiro não tem mais dinheiro"},
+
+ {"id": "quem-15", "task": "quem", "contexto": {"pergunta": "Quem chegou primeiro?"},
+  "mensagem": "Elis: cheguei! cade vcs?\nFábio: to aqui faz 20 min ja\nGustavo: eu cheguei logo depois do fabio",
+  "gabarito": "Fábio",
+  "pega": "quem anuncia a chegada primeiro é a última a chegar"},
+
+ {"id": "quem-16", "task": "quem", "contexto": {"pergunta": "Quem perdeu a chave?"},
+  "mensagem": "Hugo: achei uma chave no sofa, é de alguem?\nIsa: tem chaveiro de caveira? é da Joana\nJoana: é minha sim!! tava procurando desde ontem",
+  "gabarito": "Joana",
+  "pega": "quem reconhece a chave não é a dona"},
+
+ {"id": "quem-17", "task": "quem", "contexto": {"pergunta": "Quem vai cozinhar no domingo?"},
+  "mensagem": "Kátia: domingo quem cozinha?\nLeo: eu cozinhei semana passada\nMaria: eu cozinho mas o Leo lava a louça\nLeo: justo",
+  "gabarito": "Maria",
+  "pega": "o Leo fala por último, mas topou lavar a louça"},
+
+ {"id": "quem-18", "task": "quem", "contexto": {"pergunta": "Quem foi promovido?"},
+  "mensagem": "Nando: soube q promoveram alguem do time\nOlga: dizem q foi o Rui\nNando: o Rui ta de ferias kkk\nOlga: pois é. mentira, foi o Saulo, confundi",
+  "gabarito": "Saulo",
+  "pega": "a primeira resposta é corrigida pela própria pessoa"},
+
+ {"id": "quem-19", "task": "quem", "contexto": {"pergunta": "Quem vai junto para segurar o cachorro?"},
+  "mensagem": "Tati: o Bob ta mancando\nUgo: leva no vet amanha\nTati: eu trabalho amanha, leva vc\nUgo: eu levo se a Vânia for comigo, n consigo segurar ele sozinho\nVânia: vou junto",
+  "gabarito": "Vânia",
+  "pega": "Bob é o cachorro, e quem leva não é quem segura"},
+
+ {"id": "quem-20", "task": "quem", "contexto": {"pergunta": "Quem indicou o restaurante para a Zélia?"},
+  "mensagem": "Wagner: o japones foi ideia de quem? tava otimo\nXavier: da Zélia\nZélia: na vdd foi a Yolanda q me indicou, eu so reservei",
+  "gabarito": "Yolanda",
+  "pega": "a resposta do Xavier é corrigida pela própria Zélia"},
+
  {"id": "contagem-01", "task": "contagem", "contexto": {"pergunta": "Quantas pessoas ficaram?"},
   "mensagem": "a gente era em 4, ai chegaram mais 3 e dps sairam 2",
   "gabarito": 5,
@@ -327,6 +759,66 @@
  {"id": "contagem-08", "task": "contagem", "contexto": {"pergunta": "Quantas coxinhas eu comi?"},
   "mensagem": "comprei 7 coxinhas e dividi igual entre 3 pessoas, o resto eu comi",
   "gabarito": 1,
-  "pega": "a resposta é o resto da divisão, não o quociente"}
+  "pega": "a resposta é o resto da divisão, não o quociente"},
+
+ {"id": "contagem-09", "task": "contagem", "contexto": {"pergunta": "Quantas pessoas ficaram no carro?"},
+  "mensagem": "a gente era 6 no carro, deixamos 2 no shopping e pegamos a mae da Lu",
+  "gabarito": 5,
+  "pega": "a mãe da Lu é uma pessoa a mais"},
+
+ {"id": "contagem-10", "task": "contagem", "contexto": {"pergunta": "Quantos minutos durou o filme?"},
+  "mensagem": "o filme começou 19h40 e terminou 22h05, mto longo",
+  "gabarito": 145,
+  "pega": "a subtração passa pela hora cheia"},
+
+ {"id": "contagem-11", "task": "contagem", "contexto": {"pergunta": "Quantos netos a pessoa tem?"},
+  "mensagem": "tenho 3 filhos e cada um tem 2 filhos, menos o caçula que tem 4",
+  "gabarito": 8,
+  "pega": "a regra geral tem uma exceção"},
+
+ {"id": "contagem-12", "task": "contagem", "contexto": {"pergunta": "Quantos ovos sobraram inteiros?"},
+  "mensagem": "comprei 2 duzias de ovos e quebrei meia duzia na volta",
+  "gabarito": 18,
+  "pega": "dúzia e meia dúzia, sem nenhum número de ovos"},
+
+ {"id": "contagem-13", "task": "contagem", "contexto": {"pergunta": "Quantas flexões a pessoa fez no total?"},
+  "mensagem": "fiz 40 flexoes na seg, o dobro na terça e metade disso na quarta",
+  "gabarito": 160,
+  "pega": "\"metade disso\" é a metade de terça, não de segunda"},
+
+ {"id": "contagem-14", "task": "contagem", "contexto": {"pergunta": "Quantas pessoas disseram que vão?"},
+  "mensagem": "o grupo tem 13 pessoas, 3 n responderam e metade dos que responderam disse que vai",
+  "gabarito": 5,
+  "pega": "a metade é de quem respondeu, não do grupo"},
+
+ {"id": "contagem-15", "task": "contagem", "contexto": {"pergunta": "Quantos minutos por quilômetro a pessoa correu?"},
+  "mensagem": "corri 5 km em meia hora hj 🏃",
+  "gabarito": 6,
+  "pega": "\"meia hora\" precisa virar 30 minutos"},
+
+ {"id": "contagem-16", "task": "contagem", "contexto": {"pergunta": "Quantas fatias foram comidas?"},
+  "mensagem": "eram 3 pizzas de 8 fatias e sobraram 5",
+  "gabarito": 19,
+  "pega": "multiplicar e depois subtrair o que sobrou"},
+
+ {"id": "contagem-17", "task": "contagem", "contexto": {"pergunta": "Quantos dias faltam para a viagem?"},
+  "mensagem": "faltam 3 semanas e 2 dias pra viagem!!",
+  "gabarito": 23,
+  "pega": "semanas precisam virar dias"},
+
+ {"id": "contagem-18", "task": "contagem", "contexto": {"pergunta": "Quanto cada um pagou?"},
+  "mensagem": "a gente tava em 10 na mesa, 2 foram embora antes da conta e o resto rachou 240",
+  "gabarito": 30,
+  "pega": "quem foi embora não divide a conta"},
+
+ {"id": "contagem-19", "task": "contagem", "contexto": {"pergunta": "Quantas horas a pessoa trabalha por semana?"},
+  "mensagem": "trabalho das 9 as 18 com 1h de almoço, de segunda a sexta",
+  "gabarito": 40,
+  "pega": "tira o almoço e multiplica pelos cinco dias"},
+
+ {"id": "contagem-20", "task": "contagem", "contexto": {"pergunta": "Quantos jogadores podem jogar?"},
+  "mensagem": "no time tem 11 titulares e 7 reservas, e 2 tao machucados (um titular e um reserva)",
+  "gabarito": 16,
+  "pega": "o parêntese é informação que não muda a conta"}
 ]
 }

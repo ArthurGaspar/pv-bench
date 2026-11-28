@@ -14,6 +14,8 @@ cd web; npm run build                    # tsc --noEmit + vite build -> web/dist
 python -m bench.run --modelos ollama/qwen2.5:7b [--tarefas valor contagem] [--paralelo N]
 python -m bench.lote lotes/exemplo.json [--so-validar] [--pular-prontos] [--do-zero]
 python -m bench.importar arquivo.{json,jsonl,csv} --modelo provedor/nome [--so-validar] [--substituir]
+python -m bench.anotacao exportar data/anotacoes/X.csv      # planilha cega para o segundo anotador
+python -m bench.anotacao concordancia data/anotacoes/X.csv [--json rel.json]
 ```
 
 `bench.run`/`bench.lote` chamam modelos de verdade (Ollama local por padrão; provedores pagos custam dinheiro). Não rode sem o usuário pedir. Para validar mudanças, use `pytest` e `bench.build`, como o CI faz.
@@ -26,6 +28,7 @@ python -m bench.importar arquivo.{json,jsonl,csv} --modelo provedor/nome [--so-v
 - `bench/esquema.py`: esquemas versionados do conjunto e da rodada, migração, `impressao` (hash dos prompts), `conferir_rodada`, `nome_arquivo`.
 - `bench/dataset.py`: `carregar_conjunto()` lê `data/items.json`, carrega plugins, deriva `diadasemana` de `hoje`, valida todos os itens.
 - `bench/run.py`: execução com checkpoint em `data/resultados/.parcial/*.jsonl` e retomada. `bench/lote.py`: vários modelos a partir de uma spec. `bench/importar.py`: importação validada, tudo ou nada.
+- `bench/anotacao.py`: planilha cega para o segundo anotador e concordância (bruta e kappa de Cohen) com o gabarito, usando os mesmos avaliadores.
 - `bench/build.py`: recorrige todas as rodadas e escreve o único JSON que o site lê.
 - `web/src/dados.ts`: tipos do `benchmark.json` e helpers. Páginas: `Placar`, `Respostas` (filtros no hash: `tarefa`, `modelo`, `so`, `q`, `item`), `Tarefas`, `Metodo`. Roteamento por hash em `App.tsx`.
 
@@ -37,7 +40,7 @@ python -m bench.importar arquivo.{json,jsonl,csv} --modelo provedor/nome [--so-v
 - **Impressão do conjunto.** É o sha256 de `[id, task, prompt renderizado]` dos itens. Mudar mensagem, contexto ou template de prompt muda a impressão e invalida as rodadas existentes (o build as recusa). Mudar `gabarito` ou `pega` não muda. Se for alterar prompts, avise que todas as rodadas em `data/resultados/` precisarão ser refeitas, e suba `versao` em `data/items.json`.
 - **Só rodadas completas entram no site.** Rodada que não cobre todos os itens é descartada no build. Duplicatas de item ou de modelo são erro.
 - **Plugins usados pelo conjunto vão no cabeçalho** (`"plugins"` em `data/items.json`): o CI roda `bench.build` sem argumentos.
-- Falha do provedor vira resposta com `bruto: ""` e `erro_formato` preenchido; conta como erro, e a retomada refaz só essas.
+- Falha do provedor vira resposta com `bruto: ""` e `erro_formato` no formato `NomeDaExcecao: mensagem` (`esquema.falha_do_provedor`); conta como erro, e a retomada refaz só essas. Resposta vazia do próprio modelo (por exemplo, raciocínio que esgota os tokens) também conta como erro, mas não é refeita.
 
 ## Ao editar o conjunto (`data/items.json`)
 

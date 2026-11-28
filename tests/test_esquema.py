@@ -12,6 +12,7 @@ from bench.dataset import carregar_conjunto, conferir_itens
 from bench.esquema import (
     conferir_estrutura_rodada,
     conferir_rodada,
+    falha_do_provedor,
     impressao,
     migrar_conjunto,
     migrar_rodada,
@@ -59,7 +60,7 @@ class TestConjunto:
 class TestRodada:
     def rodada(self, **extra):
         return {
-            "esquema": 1, "modelo": "m", "rodadoEm": "2026-11-01T10:00:00+00:00", "segundos": 1.0,
+            "esquema": 2, "modelo": "m", "execucao": 1, "rodadoEm": "2026-11-01T10:00:00+00:00", "segundos": 1.0,
             "conjunto": CONJUNTO.cabecalho(), "origem": {"tipo": "local"},
             "respostas": [{"id": i["id"], "task": i["task"], "bruto": gabarito_texto(i), "segundos": 0.1} for i in CONJUNTO.itens],
             **extra,
@@ -67,13 +68,17 @@ class TestRodada:
 
     def test_rodada_antiga_migra_sem_conjunto(self):
         r = migrar_rodada({"modelo": "m", "respostas": []})
-        assert r["esquema"] == 1 and r["conjunto"] is None and r["origem"] == {"tipo": "local"}
+        assert r["esquema"] == 2 and r["conjunto"] is None and r["origem"] == {"tipo": "local"} and r["execucao"] == 1
+
+    def test_esquema_1_migra_como_execucao_1(self):
+        r = migrar_rodada({k: v for k, v in self.rodada().items() if k != "execucao"} | {"esquema": 1})
+        assert r["esquema"] == 2 and r["execucao"] == 1 and not conferir_estrutura_rodada(r)
 
     def test_estrutura_aponta_todos_os_problemas(self):
-        r = self.rodada(rodadoEm="ontem", segundos=-1, origem={"tipo": "outro"})
+        r = self.rodada(rodadoEm="ontem", segundos=-1, origem={"tipo": "outro"}, execucao=0)
         r["respostas"][0]["bruto"] = 5
         erros = conferir_estrutura_rodada(r)
-        assert len(erros) == 4
+        assert len(erros) == 5
 
     def test_rodada_com_gabarito_acerta_tudo(self):
         respostas, faltando = conferir_rodada(self.rodada(), CONJUNTO.itens, CONJUNTO.cabecalho())
@@ -99,6 +104,21 @@ class TestRodada:
     ])
     def test_nome_de_arquivo_seguro(self, modelo, arquivo):
         assert nome_arquivo(modelo) == arquivo
+
+    @pytest.mark.parametrize("resposta,falhou", [
+        ({"bruto": "", "erro_formato": "ServiceUnavailableError: litellm.ServiceUnavailableError: 503"}, True),
+        ({"bruto": "", "erro_formato": "Timeout: Connection timed out"}, True),
+        ({"bruto": "", "erro_formato": "sem alternativa reconhecível na resposta"}, False),  # modelo devolveu vazio
+        ({"bruto": "", "erro_formato": "JSON inválido: Expecting value"}, False),
+        ({"bruto": "B", "erro_formato": None}, False),
+        ({"bruto": "", "erro_formato": None}, False),
+    ])
+    def test_falha_do_provedor_nao_e_resposta_vazia(self, resposta, falhou):
+        assert falha_do_provedor(resposta) is falhou
+
+    def test_execucao_entra_no_nome_a_partir_da_segunda(self):
+        assert nome_arquivo("a/b", 1) == "a__b.json"
+        assert nome_arquivo("a/b", 3) == "a__b__e3.json"
 
 
 class TestPlugins:
@@ -196,7 +216,7 @@ class TestLote:
         por_prompt = {TASKS[i["task"]].render(i): gabarito_texto(i) for i in CONJUNTO.itens}
         chamadas = []
 
-        def falso(modelo, prompt, max_tokens=200, api_base=None):
+        def falso(modelo, prompt, max_tokens=200, api_base=None, **opcoes):
             chamadas.append(modelo)
             if modelo == "fake/quebrado":
                 raise RuntimeError("explodiu")
@@ -225,15 +245,78 @@ class TestLote:
         linhas.append({"id": itens[0]["id"], "task": "valor", "bruto": "1", "segundos": 1.0, "acertou": False,
                        "extraido": 1.0, "formato_ok": True, "erro_formato": None})
         linhas.append({"id": itens[1]["id"], "task": "valor", "bruto": "", "segundos": 1.0, "acertou": False,
-                       "extraido": None, "formato_ok": False, "erro_formato": "Timeout"})
+                       "extraido": None, "formato_ok": False, "erro_formato": "Timeout: indisponível"})
         parcial.write_text("\n".join(json.dumps(l) for l in linhas), encoding="utf-8")
 
         pedidos = []
-        monkeypatch.setattr(run, "chamar", lambda m, p, *a: (pedidos.append(p), ("0", 0.5, None))[1])
+        monkeypatch.setattr(run, "chamar", lambda m, p, *a, **kw: (pedidos.append(p), ("0", 0.5, None))[1])
         r = run.executar("fake/m", CONJUNTO, itens, log=lambda *_: None)
         assert len(pedidos) == len(itens) - 1  # o item já respondido não é refeito; o que falhou é
         assert r["rodadoEm"] == "2026-11-01T00:00:00+00:00"
         assert [x["id"] for x in r["respostas"]] == [i["id"] for i in itens]
+
+
+class TestRepeticoes:
+    def falso(self, chamadas):
+        por_prompt = {TASKS[i["task"]].render(i): gabarito_texto(i) for i in CONJUNTO.itens}
+
+        def chamar(modelo, prompt, max_tokens=200, api_base=None, *, temperatura=0.0, extra=None):
+            chamadas.append({"modelo": modelo, "temperatura": temperatura, "extra": extra})
+            return por_prompt[prompt], 0.01, None
+
+        return chamar
+
+    def test_lote_com_tres_execucoes(self, saida, monkeypatch, tmp_path):
+        chamadas = []
+        monkeypatch.setattr(run, "chamar", self.falso(chamadas))
+        (tmp_path / "specs").mkdir()
+        spec = tmp_path / "specs" / "lote.json"
+        spec.write_text(json.dumps({"tarefas": ["valor"], "padrao": {"temperatura": 0.7, "execucoes": 3},
+                                    "modelos": [{"modelo": "fake/m", "extra": {"think": False}}]}))
+        assert lote.main([str(spec)]) == 0
+        arquivos = sorted(f.name for f in saida.glob("*.json"))
+        assert arquivos == ["fake__m.json", "fake__m__e2.json", "fake__m__e3.json"]
+        rodadas = [json.loads((saida / a).read_text(encoding="utf-8")) for a in arquivos]
+        assert [r["execucao"] for r in rodadas] == [1, 2, 3]
+        assert all(r["config"]["temperatura"] == 0.7 and r["config"]["extra"] == {"think": False} for r in rodadas)
+        assert {c["temperatura"] for c in chamadas} == {0.7} and all(c["extra"] == {"think": False} for c in chamadas)
+
+        # Só a execução que falta é refeita.
+        (saida / "fake__m__e2.json").unlink()
+        chamadas.clear()
+        assert lote.main([str(spec), "--pular-prontos"]) == 0
+        assert len(chamadas) == sum(i["task"] == "valor" for i in CONJUNTO.itens)
+        assert (saida / "fake__m__e2.json").exists()
+
+    def test_apenas_filtra_os_modelos(self, saida, monkeypatch, tmp_path):
+        chamadas = []
+        monkeypatch.setattr(run, "chamar", self.falso(chamadas))
+        (tmp_path / "specs").mkdir()
+        spec = tmp_path / "specs" / "lote.json"
+        spec.write_text(json.dumps({"tarefas": ["valor"], "modelos": ["fake/a", "fake/bb", "outro/c"]}))
+        assert lote.main([str(spec), "--apenas", "bb", "outro"]) == 0
+        assert {c["modelo"] for c in chamadas} == {"fake/bb", "outro/c"}
+        assert lote.main([str(spec), "--apenas", "nada"]) == 2
+
+    def test_intervalo_espaca_as_chamadas(self, saida, monkeypatch):
+        chamadas, esperas = [], []
+        monkeypatch.setattr(run, "chamar", self.falso(chamadas))
+        monkeypatch.setattr(run.time, "sleep", esperas.append)
+        itens = [i for i in CONJUNTO.itens if i["task"] == "valor"][:4]
+        run.rodar("fake/m", itens, lambda *_: None, conjunto=CONJUNTO, intervalo=5.0)
+        # A primeira sai na hora; as seguintes esperam cerca de 5 s cada, acumulando.
+        assert esperas[0] == 0 and all(e > 4 for e in esperas[1:]) and len(esperas) == 4
+
+    def test_spec_confere_opcoes_novas(self):
+        erros = "\n".join(lote.conferir_spec({"modelos": [
+            {"modelo": "a", "temperatura": 3},
+            {"modelo": "b", "intervalo": -1},
+            {"modelo": "c", "execucoes": 0},
+            {"modelo": "d", "extra": "think=false"},
+            {"modelo": "e", "temperatura": 1, "intervalo": 0.5, "execucoes": 3, "extra": {}},
+        ]}))
+        assert "entre 0 e 2" in erros and "negativo" in erros and "pelo menos 1" in erros and "extra deveria ser dict" in erros
+        assert "(e)" not in erros
 
 
 class TestImportar:
@@ -289,6 +372,24 @@ class TestImportar:
         [rel] = importar.importar(arquivo, CONJUNTO)
         assert any("prompts diferentes" in e for e in rel.erros)
 
+    def test_csv_com_execucoes(self, saida, tmp_path):
+        linhas = ["modelo,execucao,item,resposta"]
+        for execucao in ("1", "2"):
+            linhas += [f'a/um,{execucao},{i["id"]},"{gabarito_texto(i).replace(chr(34), chr(34) * 2)}"' for i in CONJUNTO.itens]
+        arquivo = self.escrever(tmp_path, "rep.csv", "\n".join(linhas))
+        assert importar.main([str(arquivo)]) == 0
+        assert sorted(f.name for f in saida.glob("*.json")) == ["a__um.json", "a__um__e2.json"]
+        assert json.loads((saida / "a__um__e2.json").read_text(encoding="utf-8"))["execucao"] == 2
+
+    def test_execucao_forcada_e_invalida(self, saida, tmp_path):
+        item = CONJUNTO.itens[0]
+        arquivo = self.escrever(tmp_path, "e.jsonl", json.dumps({"id": item["id"], "bruto": "1"}))
+        [rel] = importar.importar(arquivo, CONJUNTO, modelo="x/y", execucao=3)
+        assert rel.execucao == 3 and rel.rodada["execucao"] == 3
+        arquivo = self.escrever(tmp_path, "f.jsonl", json.dumps({"id": item["id"], "bruto": "1", "execucao": "zero"}))
+        [rel] = importar.importar(arquivo, CONJUNTO, modelo="x/y")
+        assert any("execucao" in e for e in rel.erros)
+
     def test_nao_sobrescreve_sem_pedir(self, saida, tmp_path):
         (saida / "x__y.json").write_text("{}")
         item = CONJUNTO.itens[0]
@@ -302,3 +403,61 @@ class TestImportar:
         arquivo = self.escrever(tmp_path, "e.jsonl", json.dumps({"id": "a", "bruto": "1"}))
         [rel] = importar.importar(arquivo, CONJUNTO)
         assert "passe --modelo" in rel.erros[0]
+
+
+def test_carregar_env_nao_sobrescreve_o_ambiente(tmp_path, monkeypatch):
+    env = tmp_path / ".env"
+    env.write_text('# comentário\nRECADO_A=um\nexport RECADO_B="dois"\n\nRECADO_C=tres\nlinha solta\n', encoding="utf-8")
+    monkeypatch.setenv("RECADO_C", "do ambiente")
+    monkeypatch.delenv("RECADO_A", raising=False)
+    monkeypatch.delenv("RECADO_B", raising=False)
+    assert run.carregar_env(env) == ["RECADO_A", "RECADO_B"]
+    import os
+    assert (os.environ["RECADO_A"], os.environ["RECADO_B"], os.environ["RECADO_C"]) == ("um", "dois", "do ambiente")
+    monkeypatch.delenv("RECADO_A"); monkeypatch.delenv("RECADO_B")
+    assert run.carregar_env(tmp_path / "nao-existe") == []
+
+
+class TestRetentativa:
+    @pytest.fixture
+    def litellm_falso(self, monkeypatch):
+        import sys
+        import types
+
+        class RateLimitError(Exception):
+            pass
+
+        class AuthenticationError(Exception):
+            pass
+
+        modulo = types.SimpleNamespace(RateLimitError=RateLimitError, AuthenticationError=AuthenticationError, falhas=[])
+
+        def completion(**kw):
+            if modulo.falhas:
+                raise modulo.falhas.pop(0)
+            mensagem = types.SimpleNamespace(content=" 42 ")
+            return types.SimpleNamespace(choices=[types.SimpleNamespace(message=mensagem)])
+
+        modulo.completion = completion
+        monkeypatch.setitem(sys.modules, "litellm", modulo)
+        esperas = []
+        monkeypatch.setattr(run.time, "sleep", esperas.append)
+        return modulo, esperas
+
+    def test_tenta_de_novo_quando_o_limite_estoura(self, litellm_falso):
+        modulo, esperas = litellm_falso
+        modulo.falhas = [modulo.RateLimitError("429"), modulo.RateLimitError("429")]
+        assert run.chamar("x/y", "p")[0::2] == ("42", None)
+        assert esperas == list(run.ESPERAS_RETENTATIVA)
+
+    def test_desiste_depois_das_tentativas(self, litellm_falso):
+        modulo, esperas = litellm_falso
+        modulo.falhas = [modulo.RateLimitError("429")] * 3
+        bruto, _, erro = run.chamar("x/y", "p")
+        assert bruto == "" and erro.startswith("RateLimitError")
+
+    def test_chave_errada_falha_na_hora(self, litellm_falso):
+        modulo, esperas = litellm_falso
+        modulo.falhas = [modulo.AuthenticationError("chave inválida")]
+        bruto, _, erro = run.chamar("x/y", "p")
+        assert bruto == "" and erro.startswith("AuthenticationError") and esperas == []
