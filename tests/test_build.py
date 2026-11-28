@@ -4,7 +4,7 @@ from copy import deepcopy
 
 import pytest
 
-from bench.build import preparar_rodadas
+from bench.build import avisos_vazias, intervalo_bootstrap, linha_placar, preparar_rodadas
 
 
 ITENS = [
@@ -64,3 +64,47 @@ def test_preserva_erro_do_provedor_sem_contar_acerto():
     resposta = preparar_rodadas([r], ITENS)[0]["respostas"][0]
     assert resposta["erro_formato"] == "TimeoutError: indisponível"
     assert not resposta["acertou"] and not resposta["formato_ok"]
+
+
+def execucao(n, brutos):
+    return {"modelo": "teste", "execucao": n, "rodadoEm": f"2026-11-0{n}T00:00:00+00:00", "segundos": 2.0,
+            "origem": {"tipo": "local"}, "config": {"temperatura": 0.7},
+            "respostas": [{"id": i["id"], "task": "valor", "bruto": b} for i, b in zip(ITENS, brutos)]}
+
+
+def test_mesmo_modelo_em_execucoes_diferentes_e_aceito():
+    completas = preparar_rodadas([execucao(1, ["80", "20"]), execucao(2, ["80", "0"])], ITENS)
+    assert len(completas) == 2
+    with pytest.raises(ValueError, match="execução 2"):
+        preparar_rodadas([execucao(2, ["80", "20"]), execucao(2, ["80", "20"])], ITENS)
+
+
+def test_placar_junta_execucoes():
+    completas = preparar_rodadas([execucao(1, ["80", "20"]), execucao(2, ["80", "0"]), execucao(3, ["0", "0"])], ITENS)
+    p = linha_placar(completas)
+    assert p["execucoes"] == 3 and p["acertosPorExecucao"] == [2, 1, 0]
+    assert p["acertos"] == 1 and p["desvio"] == 1 and p["total"] == 2
+    assert p["rodadoEm"].startswith("2026-11-03") and p["temperatura"] == 0.7
+    assert 0 <= p["ic95"][0] <= 0.5 <= p["ic95"][1] <= 1
+
+
+def test_uma_execucao_nao_tem_desvio():
+    p = linha_placar(preparar_rodadas([execucao(1, ["80", "20"])], ITENS))
+    assert p["desvio"] is None and p["acertos"] == 2 and p["ic95"] == [1, 1]
+
+
+def test_bootstrap_deterministico_e_ordenado():
+    dados = [1, 0, 1, 1, 0, 0.5] * 10
+    assert intervalo_bootstrap(dados) == intervalo_bootstrap(dados)
+    lo, hi = intervalo_bootstrap(dados)
+    assert lo < sum(dados) / len(dados) < hi
+
+
+def test_avisa_falhas_e_respostas_vazias_separadamente():
+    falhou = execucao(1, ["80", ""])
+    falhou["respostas"][1]["erro_formato"] = "ServiceUnavailableError: 503"
+    completas = preparar_rodadas([falhou, execucao(2, ["", "20"])], ITENS)
+    falha, vazia = avisos_vazias({"teste": completas})
+    assert "1 falhas do provedor (1, 0 por execução)" in falha and "--pular-prontos" in falha
+    assert "1 respostas vazias do próprio modelo (0, 1 por execução)" in vazia and "--pular-prontos" not in vazia
+    assert avisos_vazias({"teste": preparar_rodadas([execucao(1, ["80", "20"])], ITENS)}) == []

@@ -1,0 +1,11 @@
+{
+ "esquema": 1,
+ "descricao": "Rodadas do artigo, modelos locais (Ollama): 3 execuções em temperatura 0,7, um modelo de cada vez para caber na memória. Raciocínio desligado onde o modelo permite.",
+ "padrao": {"paralelo": 1, "max_tokens": 200, "temperatura": 0.7, "execucoes": 3},
+ "modelos": [
+  "ollama/qwen2.5:7b",
+  {"modelo": "ollama/qwen3", "extra": {"think": false}},
+  "ollama/llama3.1:8b",
+  "ollama/gemma3:4b"
+ ]
+}

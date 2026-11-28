@@ -1,0 +1,11 @@
+{
+ "esquema": 1,
+ "descricao": "Rodadas do artigo, modelos de API em plano gratuito: 3 execuções em temperatura 0,7, com intervalo entre chamadas para respeitar o limite por minuto. Raciocínio no mínimo que o provedor permite; gpt-oss e Gemma 4 não desligam o raciocínio, então ganham 1000 tokens para não terem a resposta cortada.",
+ "padrao": {"paralelo": 1, "max_tokens": 200, "temperatura": 0.7, "execucoes": 3, "intervalo": 3},
+ "modelos": [
+  {"modelo": "groq/qwen/qwen3.8-27b"},
+  {"modelo": "groq/openai/gpt-oss-120b", "max_tokens": 1000, "extra": {"reasoning_effort": "low"}},
+  {"modelo": "gemini/gemini-3.1-flash-lite", "intervalo": 5},
+  {"modelo": "gemini/gemma-4-31b-it", "intervalo": 4, "paralelo": 3, "max_tokens": 1000}
+ ]
+}

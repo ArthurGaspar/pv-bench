@@ -3,6 +3,8 @@ import { Vazio, useDados } from "./ui";
 import {
   carregar,
   CORES,
+  decimal,
+  desvioTexto,
   gabaritoTexto,
   linkRespostas,
   nomeCurto,
@@ -44,7 +46,7 @@ export function Placar() {
           </h1>
           <p>
             Abreviação, indireta, data e conta no meio da conversa.{" "}
-            {itens.length} mensagens escritas à mão, com gabarito verificável.
+            {itens.length} mensagens curtas, com gabarito verificável.
           </p>
           <a className="link-seta" href="#/respostas">
             Abrir as respostas <span aria-hidden="true">↗</span>
@@ -135,8 +137,17 @@ export function Placar() {
                   <td>
                     <div className="resultado">
                       <strong>{pct(p.acertos, p.total)}</strong>
-                      <span className="peq">
-                        {p.acertos}/{p.total}
+                      <span
+                        className="peq"
+                        title={
+                          p.execucoes > 1
+                            ? `Acertos por execução: ${p.acertosPorExecucao.join(", ")}`
+                            : undefined
+                        }
+                      >
+                        {p.execucoes > 1
+                          ? `${decimal(p.acertos)}/${p.total} ${desvioTexto(p.desvio, p.total)}`
+                          : `${p.acertos}/${p.total}`}
                       </span>
                     </div>
                     <div className="trilho">
@@ -166,9 +177,11 @@ export function Placar() {
           </table>
         </div>
         <p className="peq rodape-tabela">
-          Acerto após extração da resposta. Formato limpo mede a obediência ao
-          formato pedido. Tempo observado na máquina da rodada, sem controle de
-          hardware.
+          Acerto após extração da resposta.{" "}
+          {placar.some((p) => p.execucoes > 1) &&
+            "Com várias execuções, mostra a média e o desvio-padrão entre elas; os itens com resultados diferentes e a matriz usam a primeira execução. "}
+          Formato limpo mede a obediência ao formato pedido. Tempo observado na
+          máquina da rodada, sem controle de hardware.
         </p>
       </section>
 
@@ -254,8 +267,12 @@ export function Placar() {
       <aside className="aviso">
         <b>O que este recorte permite dizer</b>
         <p>
-          São mensagens sintéticas e uma tentativa por item. Os resultados
-          descrevem estas rodadas; não representam todo o português brasileiro.{" "}
+          São mensagens sintéticas,{" "}
+          {placar.some((p) => p.execucoes > 1)
+            ? "com poucas execuções por modelo"
+            : "com uma tentativa por item"}
+          . Os resultados descrevem estas rodadas; não representam todo o
+          português brasileiro.{" "}
           <a href="#/metodo">Ler o método ↗</a>
         </p>
       </aside>

@@ -40,7 +40,7 @@ python -m bench.anotacao concordancia data/anotacoes/X.csv [--json rel.json]
 - **Impressão do conjunto.** É o sha256 de `[id, task, prompt renderizado]` dos itens. Mudar mensagem, contexto ou template de prompt muda a impressão e invalida as rodadas existentes (o build as recusa). Mudar `gabarito` ou `pega` não muda. Se for alterar prompts, avise que todas as rodadas em `data/resultados/` precisarão ser refeitas, e suba `versao` em `data/items.json`.
 - **Só rodadas completas entram no site.** Rodada que não cobre todos os itens é descartada no build. Duplicatas de item ou de modelo são erro.
 - **Plugins usados pelo conjunto vão no cabeçalho** (`"plugins"` em `data/items.json`): o CI roda `bench.build` sem argumentos.
-- Falha do provedor vira resposta com `bruto: ""` e `erro_formato` preenchido; conta como erro, e a retomada refaz só essas.
+- Falha do provedor vira resposta com `bruto: ""` e `erro_formato` no formato `NomeDaExcecao: mensagem` (`esquema.falha_do_provedor`); conta como erro, e a retomada refaz só essas. Resposta vazia do próprio modelo (por exemplo, raciocínio que esgota os tokens) também conta como erro, mas não é refeita.
 
 ## Ao editar o conjunto (`data/items.json`)
 

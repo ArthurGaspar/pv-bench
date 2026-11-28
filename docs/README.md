@@ -15,7 +15,7 @@ O [README](../README.md) apresenta o projeto e os resultados. Estes documentos d
 Mudanças nestes pontos exigem subir o número de esquema e escrever migração em `bench/esquema.py`:
 
 - formato de `data/items.json` (esquema do conjunto, hoje 1);
-- formato de `data/resultados/*.json` (esquema da rodada, hoje 1);
+- formato de `data/resultados/*.json` (esquema da rodada, hoje 2);
 - formato da especificação de lote (esquema do lote, hoje 1);
 - a interface `Avaliador` e as funções `registrar_avaliador`, `registrar_tarefa` e `carregar_plugins`;
 - as opções de linha de comando de `bench.run`, `bench.lote`, `bench.importar` e `bench.build`;

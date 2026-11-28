@@ -1,0 +1,1684 @@
+{
+ "esquema": 2,
+ "modelo": "gemini/gemma-4-31b-it",
+ "execucao": 1,
+ "rodadoEm": "2026-11-27T04:32:13+00:00",
+ "segundos": 5943.3,
+ "conjunto": {
+  "nome": "recado",
+  "versao": "1.1.0",
+  "impressao": "sha256:fbebae872b6b4f21354f89926872d0d217b51a44a1c205daea2f529f5c7cf915"
+ },
+ "origem": {
+  "tipo": "local"
+ },
+ "config": {
+  "temperatura": 0.7,
+  "max_tokens": 1000,
+  "paralelo": 3,
+  "intervalo": 4,
+  "extra": {}
+ },
+ "respostas": [
+  {
+   "id": "compromisso-01",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-03-12\", \"hora\": \"15:00\"}",
+   "segundos": 35.41,
+   "extraido": {
+    "data": "2026-03-12",
+    "hora": "15:00"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-02",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-03-11\", \"hora\": \"09:00\"}",
+   "segundos": 25.62,
+   "extraido": {
+    "data": "2026-03-11",
+    "hora": "09:00"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-03",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-06-07\", \"hora\": \"19:30\"}",
+   "segundos": 32.54,
+   "extraido": {
+    "data": "2026-06-07",
+    "hora": "19:30"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-04",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-06-07\", \"hora\": \"20:00\"}",
+   "segundos": 45.11,
+   "extraido": {
+    "data": "2026-06-07",
+    "hora": "20:00"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-05",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-02-03\", \"hora\": \"14:00\"}",
+   "segundos": 80.6,
+   "extraido": {
+    "data": "2026-02-03",
+    "hora": "14:00"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-06",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-09-16\", \"hora\": \"12:30\"}",
+   "segundos": 51.44,
+   "extraido": {
+    "data": "2026-09-16",
+    "hora": "12:30"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-07",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-09-21\", \"hora\": \"10:00\"}",
+   "segundos": 40.17,
+   "extraido": {
+    "data": "2026-09-21",
+    "hora": "10:00"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-08",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-12-01\", \"hora\": \"08:00\"}",
+   "segundos": 36.27,
+   "extraido": {
+    "data": "2026-12-01",
+    "hora": "08:00"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-09",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-01-10\", \"hora\": \"07:30\"}",
+   "segundos": 34.33,
+   "extraido": {
+    "data": "2026-01-10",
+    "hora": "07:30"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-10",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-01-12\", \"hora\": \"16:00\"}",
+   "segundos": 18.55,
+   "extraido": {
+    "data": "2026-01-12",
+    "hora": "16:00"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-11",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-02-20\", \"hora\": \"21:00\"}",
+   "segundos": 20.42,
+   "extraido": {
+    "data": "2026-02-20",
+    "hora": "21:00"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-12",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-04-02\", \"hora\": \"10:00\"}",
+   "segundos": 22.01,
+   "extraido": {
+    "data": "2026-04-02",
+    "hora": "10:00"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-13",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-05-01\", \"hora\": \"18:00\"}",
+   "segundos": 26.31,
+   "extraido": {
+    "data": "2026-05-01",
+    "hora": "18:00"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-14",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-06-01\", \"hora\": \"12:00\"}",
+   "segundos": 30.72,
+   "extraido": {
+    "data": "2026-06-01",
+    "hora": "12:00"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-15",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-07-17\", \"hora\": \"23:00\"}",
+   "segundos": 45.58,
+   "extraido": {
+    "data": "2026-07-17",
+    "hora": "23:00"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-16",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-08-11\", \"hora\": \"13:30\"}",
+   "segundos": 50.41,
+   "extraido": {
+    "data": "2026-08-11",
+    "hora": "13:30"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-17",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-10-30\", \"hora\": \"19:00\"}",
+   "segundos": 41.8,
+   "extraido": {
+    "data": "2026-10-30",
+    "hora": "19:00"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-18",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-11-14\", \"hora\": \"16:00\"}",
+   "segundos": 50.56,
+   "extraido": {
+    "data": "2026-11-14",
+    "hora": "16:00"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-19",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2027-01-02\", \"hora\": \"09:00\"}",
+   "segundos": 26.39,
+   "extraido": {
+    "data": "2027-01-02",
+    "hora": "09:00"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "compromisso-20",
+   "task": "compromisso",
+   "bruto": "{\"data\": \"2026-06-21\", \"hora\": \"17:00\"}",
+   "segundos": 28.1,
+   "extraido": {
+    "data": "2026-06-21",
+    "hora": "17:00"
+   },
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-01",
+   "task": "valor",
+   "bruto": "1500.00",
+   "segundos": 14.13,
+   "extraido": 1500.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-02",
+   "task": "valor",
+   "bruto": "1234.56",
+   "segundos": 66.82,
+   "extraido": 1234.56,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-03",
+   "task": "valor",
+   "bruto": "87.90",
+   "segundos": 28.51,
+   "extraido": 87.9,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-04",
+   "task": "valor",
+   "bruto": "60",
+   "segundos": 18.21,
+   "extraido": 60.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-05",
+   "task": "valor",
+   "bruto": "2500.00",
+   "segundos": 40.93,
+   "extraido": 2500.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-06",
+   "task": "valor",
+   "bruto": "44.91",
+   "segundos": 31.71,
+   "extraido": 44.91,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-07",
+   "task": "valor",
+   "bruto": "80",
+   "segundos": 51.81,
+   "extraido": 80.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-08",
+   "task": "valor",
+   "bruto": "52.5",
+   "segundos": 42.21,
+   "extraido": 52.5,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-09",
+   "task": "valor",
+   "bruto": "2800.00",
+   "segundos": 34.8,
+   "extraido": 2800.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-10",
+   "task": "valor",
+   "bruto": "1125.00",
+   "segundos": 34.3,
+   "extraido": 1125.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-11",
+   "task": "valor",
+   "bruto": "2880.00",
+   "segundos": 33.29,
+   "extraido": 2880.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-12",
+   "task": "valor",
+   "bruto": "50.00",
+   "segundos": 31.15,
+   "extraido": 50.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-13",
+   "task": "valor",
+   "bruto": "60",
+   "segundos": 40.78,
+   "extraido": 60.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-14",
+   "task": "valor",
+   "bruto": "129.8",
+   "segundos": 30.76,
+   "extraido": 129.8,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-15",
+   "task": "valor",
+   "bruto": "3000",
+   "segundos": 76.28,
+   "extraido": 3000.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-16",
+   "task": "valor",
+   "bruto": "299.90",
+   "segundos": 37.77,
+   "extraido": 299.9,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-17",
+   "task": "valor",
+   "bruto": "85.8",
+   "segundos": 29.72,
+   "extraido": 85.8,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-18",
+   "task": "valor",
+   "bruto": "175.00",
+   "segundos": 68.96,
+   "extraido": 175.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-19",
+   "task": "valor",
+   "bruto": "11.88",
+   "segundos": 21.43,
+   "extraido": 11.88,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "valor-20",
+   "task": "valor",
+   "bruto": "30.00",
+   "segundos": 10.0,
+   "extraido": 30.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-01",
+   "task": "intencao",
+   "bruto": "spam",
+   "segundos": 34.29,
+   "extraido": "spam",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-02",
+   "task": "intencao",
+   "bruto": "convite",
+   "segundos": 43.15,
+   "extraido": "convite",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-03",
+   "task": "intencao",
+   "bruto": "reclamacao",
+   "segundos": 30.85,
+   "extraido": "reclamacao",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-04",
+   "task": "intencao",
+   "bruto": "cancelamento",
+   "segundos": 68.66,
+   "extraido": "cancelamento",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-05",
+   "task": "intencao",
+   "bruto": "cobranca",
+   "segundos": 23.21,
+   "extraido": "cobranca",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-06",
+   "task": "intencao",
+   "bruto": "confirmacao",
+   "segundos": 27.13,
+   "extraido": "confirmacao",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-07",
+   "task": "intencao",
+   "bruto": "favor",
+   "segundos": 63.43,
+   "extraido": "favor",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-08",
+   "task": "intencao",
+   "bruto": "desabafo",
+   "segundos": 36.93,
+   "extraido": "desabafo",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-09",
+   "task": "intencao",
+   "bruto": "spam",
+   "segundos": 29.13,
+   "extraido": "spam",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-10",
+   "task": "intencao",
+   "bruto": "convite",
+   "segundos": 68.65,
+   "extraido": "convite",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-11",
+   "task": "intencao",
+   "bruto": "cobranca",
+   "segundos": 18.61,
+   "extraido": "cobranca",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-12",
+   "task": "intencao",
+   "bruto": "cancelamento",
+   "segundos": 55.08,
+   "extraido": "cancelamento",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-13",
+   "task": "intencao",
+   "bruto": "confirmacao",
+   "segundos": 55.8,
+   "extraido": "confirmacao",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-14",
+   "task": "intencao",
+   "bruto": "favor",
+   "segundos": 60.85,
+   "extraido": "favor",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-15",
+   "task": "intencao",
+   "bruto": "reclamacao",
+   "segundos": 42.1,
+   "extraido": "reclamacao",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-16",
+   "task": "intencao",
+   "bruto": "desabafo",
+   "segundos": 27.36,
+   "extraido": "desabafo",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-17",
+   "task": "intencao",
+   "bruto": "cobranca",
+   "segundos": 68.81,
+   "extraido": "cobranca",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-18",
+   "task": "intencao",
+   "bruto": "convite",
+   "segundos": 77.71,
+   "extraido": "convite",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-19",
+   "task": "intencao",
+   "bruto": "reclamacao",
+   "segundos": 39.47,
+   "extraido": "reclamacao",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "intencao-20",
+   "task": "intencao",
+   "bruto": "spam",
+   "segundos": 27.34,
+   "extraido": "spam",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-01",
+   "task": "resposta",
+   "bruto": "recusou",
+   "segundos": 37.64,
+   "extraido": "recusou",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-02",
+   "task": "resposta",
+   "bruto": "aceitou",
+   "segundos": 49.04,
+   "extraido": "aceitou",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-03",
+   "task": "resposta",
+   "bruto": "talvez",
+   "segundos": 47.41,
+   "extraido": "talvez",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-04",
+   "task": "resposta",
+   "bruto": "recusou",
+   "segundos": 39.66,
+   "extraido": "recusou",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-05",
+   "task": "resposta",
+   "bruto": "talvez",
+   "segundos": 20.06,
+   "extraido": "talvez",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-06",
+   "task": "resposta",
+   "bruto": "aceitou",
+   "segundos": 47.13,
+   "extraido": "aceitou",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-07",
+   "task": "resposta",
+   "bruto": "recusou",
+   "segundos": 47.96,
+   "extraido": "recusou",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-08",
+   "task": "resposta",
+   "bruto": "talvez",
+   "segundos": 26.6,
+   "extraido": "talvez",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-09",
+   "task": "resposta",
+   "bruto": "aceitou",
+   "segundos": 55.39,
+   "extraido": "aceitou",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-10",
+   "task": "resposta",
+   "bruto": "recusou",
+   "segundos": 19.95,
+   "extraido": "recusou",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-11",
+   "task": "resposta",
+   "bruto": "talvez",
+   "segundos": 24.34,
+   "extraido": "talvez",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-12",
+   "task": "resposta",
+   "bruto": "aceitou",
+   "segundos": 39.51,
+   "extraido": "aceitou",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-13",
+   "task": "resposta",
+   "bruto": "recusou",
+   "segundos": 33.66,
+   "extraido": "recusou",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-14",
+   "task": "resposta",
+   "bruto": "talvez",
+   "segundos": 35.2,
+   "extraido": "talvez",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-15",
+   "task": "resposta",
+   "bruto": "aceitou",
+   "segundos": 53.57,
+   "extraido": "aceitou",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-16",
+   "task": "resposta",
+   "bruto": "recusou",
+   "segundos": 31.0,
+   "extraido": "recusou",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-17",
+   "task": "resposta",
+   "bruto": "talvez",
+   "segundos": 50.75,
+   "extraido": "talvez",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-18",
+   "task": "resposta",
+   "bruto": "aceitou",
+   "segundos": 20.33,
+   "extraido": "aceitou",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-19",
+   "task": "resposta",
+   "bruto": "recusou",
+   "segundos": 55.94,
+   "extraido": "recusou",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "resposta-20",
+   "task": "resposta",
+   "bruto": "talvez",
+   "segundos": 24.77,
+   "extraido": "talvez",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-01",
+   "task": "pedido",
+   "bruto": "C",
+   "segundos": 47.0,
+   "extraido": "C",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-02",
+   "task": "pedido",
+   "bruto": "A",
+   "segundos": 29.98,
+   "extraido": "A",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-03",
+   "task": "pedido",
+   "bruto": "D",
+   "segundos": 23.17,
+   "extraido": "D",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-04",
+   "task": "pedido",
+   "bruto": "B",
+   "segundos": 34.66,
+   "extraido": "B",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-05",
+   "task": "pedido",
+   "bruto": "C",
+   "segundos": 45.16,
+   "extraido": "C",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-06",
+   "task": "pedido",
+   "bruto": "A",
+   "segundos": 21.47,
+   "extraido": "A",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-07",
+   "task": "pedido",
+   "bruto": "D",
+   "segundos": 26.43,
+   "extraido": "D",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-08",
+   "task": "pedido",
+   "bruto": "",
+   "segundos": 49.34,
+   "extraido": null,
+   "acertou": false,
+   "formato_ok": false,
+   "erro_formato": "sem alternativa reconhecível na resposta"
+  },
+  {
+   "id": "pedido-09",
+   "task": "pedido",
+   "bruto": "B",
+   "segundos": 36.25,
+   "extraido": "B",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-10",
+   "task": "pedido",
+   "bruto": "A",
+   "segundos": 31.35,
+   "extraido": "A",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-11",
+   "task": "pedido",
+   "bruto": "C",
+   "segundos": 63.07,
+   "extraido": "C",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-12",
+   "task": "pedido",
+   "bruto": "D",
+   "segundos": 30.55,
+   "extraido": "D",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-13",
+   "task": "pedido",
+   "bruto": "D",
+   "segundos": 23.85,
+   "extraido": "D",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-14",
+   "task": "pedido",
+   "bruto": "A",
+   "segundos": 37.3,
+   "extraido": "A",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-15",
+   "task": "pedido",
+   "bruto": "C",
+   "segundos": 25.4,
+   "extraido": "C",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-16",
+   "task": "pedido",
+   "bruto": "B",
+   "segundos": 23.83,
+   "extraido": "B",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-17",
+   "task": "pedido",
+   "bruto": "C",
+   "segundos": 65.4,
+   "extraido": "C",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-18",
+   "task": "pedido",
+   "bruto": "D",
+   "segundos": 16.08,
+   "extraido": "D",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-19",
+   "task": "pedido",
+   "bruto": "A",
+   "segundos": 16.13,
+   "extraido": "A",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "pedido-20",
+   "task": "pedido",
+   "bruto": "B",
+   "segundos": 30.16,
+   "extraido": "B",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-01",
+   "task": "data_relativa",
+   "bruto": "2026-03-12",
+   "segundos": 32.11,
+   "extraido": "2026-03-12",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-02",
+   "task": "data_relativa",
+   "bruto": "2026-03-08",
+   "segundos": 27.47,
+   "extraido": "2026-03-08",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-03",
+   "task": "data_relativa",
+   "bruto": "2027-01-04",
+   "segundos": 32.45,
+   "extraido": "2027-01-04",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-04",
+   "task": "data_relativa",
+   "bruto": "2026-03-03",
+   "segundos": 26.01,
+   "extraido": "2026-03-03",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-05",
+   "task": "data_relativa",
+   "bruto": "2026-06-15",
+   "segundos": 42.46,
+   "extraido": "2026-06-15",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-06",
+   "task": "data_relativa",
+   "bruto": "2026-07-06",
+   "segundos": 53.97,
+   "extraido": "2026-07-06",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-07",
+   "task": "data_relativa",
+   "bruto": "2026-10-11",
+   "segundos": 18.05,
+   "extraido": "2026-10-11",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-08",
+   "task": "data_relativa",
+   "bruto": "2026-04-01",
+   "segundos": 27.08,
+   "extraido": "2026-04-01",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-09",
+   "task": "data_relativa",
+   "bruto": "2026-01-23",
+   "segundos": 45.09,
+   "extraido": "2026-01-23",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-10",
+   "task": "data_relativa",
+   "bruto": "2026-02-14",
+   "segundos": 43.86,
+   "extraido": "2026-02-14",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-11",
+   "task": "data_relativa",
+   "bruto": "2026-03-19",
+   "segundos": 54.37,
+   "extraido": "2026-03-19",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-12",
+   "task": "data_relativa",
+   "bruto": "2026-04-30",
+   "segundos": 37.73,
+   "extraido": "2026-04-30",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-13",
+   "task": "data_relativa",
+   "bruto": "2026-06-02",
+   "segundos": 34.37,
+   "extraido": "2026-06-02",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-14",
+   "task": "data_relativa",
+   "bruto": "2026-08-09",
+   "segundos": 23.57,
+   "extraido": "2026-08-09",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-15",
+   "task": "data_relativa",
+   "bruto": "2026-11-13",
+   "segundos": 29.84,
+   "extraido": "2026-11-13",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-16",
+   "task": "data_relativa",
+   "bruto": "2026-11-19",
+   "segundos": 35.94,
+   "extraido": "2026-11-19",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-17",
+   "task": "data_relativa",
+   "bruto": "2027-12-30",
+   "segundos": 42.61,
+   "extraido": "2027-12-30",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-18",
+   "task": "data_relativa",
+   "bruto": "2027-03-01",
+   "segundos": 45.9,
+   "extraido": "2027-03-01",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-19",
+   "task": "data_relativa",
+   "bruto": "2028-03-01",
+   "segundos": 36.53,
+   "extraido": "2028-03-01",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "data-20",
+   "task": "data_relativa",
+   "bruto": "2026-12-31",
+   "segundos": 39.82,
+   "extraido": "2026-12-31",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-01",
+   "task": "quem",
+   "bruto": "Carla",
+   "segundos": 54.93,
+   "extraido": "Carla",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-02",
+   "task": "quem",
+   "bruto": "Pedro",
+   "segundos": 26.45,
+   "extraido": "Pedro",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-03",
+   "task": "quem",
+   "bruto": "Gabriel",
+   "segundos": 23.35,
+   "extraido": "Gabriel",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-04",
+   "task": "quem",
+   "bruto": "Lucas",
+   "segundos": 29.33,
+   "extraido": "Lucas",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-05",
+   "task": "quem",
+   "bruto": "Natalia",
+   "segundos": 31.38,
+   "extraido": "Natalia",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-06",
+   "task": "quem",
+   "bruto": "Paula",
+   "segundos": 31.85,
+   "extraido": "Paula",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-07",
+   "task": "quem",
+   "bruto": "Tiago",
+   "segundos": 55.86,
+   "extraido": "Tiago",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-08",
+   "task": "quem",
+   "bruto": "Yasmin",
+   "segundos": 61.23,
+   "extraido": "Yasmin",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-09",
+   "task": "quem",
+   "bruto": "Caio",
+   "segundos": 18.73,
+   "extraido": "Caio",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-10",
+   "task": "quem",
+   "bruto": "Otto",
+   "segundos": 49.91,
+   "extraido": "Otto",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-11",
+   "task": "quem",
+   "bruto": "Renan",
+   "segundos": 19.27,
+   "extraido": "Renan",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-12",
+   "task": "quem",
+   "bruto": "Úrsula",
+   "segundos": 24.7,
+   "extraido": "Úrsula",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-13",
+   "task": "quem",
+   "bruto": "Yara",
+   "segundos": 31.56,
+   "extraido": "Yara",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-14",
+   "task": "quem",
+   "bruto": "Duda",
+   "segundos": 30.3,
+   "extraido": "Duda",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-15",
+   "task": "quem",
+   "bruto": "Fábio",
+   "segundos": 19.0,
+   "extraido": "Fábio",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-16",
+   "task": "quem",
+   "bruto": "Joana",
+   "segundos": 42.44,
+   "extraido": "Joana",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-17",
+   "task": "quem",
+   "bruto": "Maria",
+   "segundos": 20.84,
+   "extraido": "Maria",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-18",
+   "task": "quem",
+   "bruto": "Saulo",
+   "segundos": 25.6,
+   "extraido": "Saulo",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-19",
+   "task": "quem",
+   "bruto": "Vânia",
+   "segundos": 21.59,
+   "extraido": "Vânia",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "quem-20",
+   "task": "quem",
+   "bruto": "Yolanda",
+   "segundos": 32.81,
+   "extraido": "Yolanda",
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-01",
+   "task": "contagem",
+   "bruto": "5",
+   "segundos": 42.02,
+   "extraido": 5.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-02",
+   "task": "contagem",
+   "bruto": "31",
+   "segundos": 52.22,
+   "extraido": 31.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-03",
+   "task": "contagem",
+   "bruto": "7",
+   "segundos": 51.55,
+   "extraido": 7.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-04",
+   "task": "contagem",
+   "bruto": "23",
+   "segundos": 23.41,
+   "extraido": 23.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-05",
+   "task": "contagem",
+   "bruto": "15",
+   "segundos": 22.11,
+   "extraido": 15.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-06",
+   "task": "contagem",
+   "bruto": "160",
+   "segundos": 25.42,
+   "extraido": 160.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-07",
+   "task": "contagem",
+   "bruto": "105",
+   "segundos": 23.56,
+   "extraido": 105.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-08",
+   "task": "contagem",
+   "bruto": "1",
+   "segundos": 42.39,
+   "extraido": 1.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-09",
+   "task": "contagem",
+   "bruto": "5",
+   "segundos": 24.51,
+   "extraido": 5.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-10",
+   "task": "contagem",
+   "bruto": "145",
+   "segundos": 26.18,
+   "extraido": 145.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-11",
+   "task": "contagem",
+   "bruto": "8",
+   "segundos": 35.99,
+   "extraido": 8.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-12",
+   "task": "contagem",
+   "bruto": "18",
+   "segundos": 58.71,
+   "extraido": 18.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-13",
+   "task": "contagem",
+   "bruto": "160",
+   "segundos": 95.97,
+   "extraido": 160.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-14",
+   "task": "contagem",
+   "bruto": "5",
+   "segundos": 31.16,
+   "extraido": 5.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-15",
+   "task": "contagem",
+   "bruto": "6",
+   "segundos": 23.72,
+   "extraido": 6.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-16",
+   "task": "contagem",
+   "bruto": "19",
+   "segundos": 30.55,
+   "extraido": 19.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-17",
+   "task": "contagem",
+   "bruto": "23",
+   "segundos": 25.96,
+   "extraido": 23.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-18",
+   "task": "contagem",
+   "bruto": "30",
+   "segundos": 36.32,
+   "extraido": 30.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-19",
+   "task": "contagem",
+   "bruto": "40",
+   "segundos": 42.25,
+   "extraido": 40.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  },
+  {
+   "id": "contagem-20",
+   "task": "contagem",
+   "bruto": "16",
+   "segundos": 28.0,
+   "extraido": 16.0,
+   "acertou": true,
+   "formato_ok": true,
+   "erro_formato": null
+  }
+ ]
+}

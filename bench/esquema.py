@@ -8,16 +8,19 @@ Conjunto (`data/items.json`), esquema 1:
 O formato antigo, uma lista solta de itens, é lido como esquema 0 e migrado em
 memória.
 
-Rodada (`data/resultados/*.json`), esquema 1:
+Rodada (`data/resultados/*.json`), esquema 2:
 
-    {"esquema": 1, "modelo": "...", "rodadoEm": "ISO 8601", "segundos": 12.3,
+    {"esquema": 2, "modelo": "...", "execucao": 1, "rodadoEm": "ISO 8601", "segundos": 12.3,
      "conjunto": {"nome": "recado", "versao": "1.0.0", "impressao": "sha256:..."},
      "origem": {"tipo": "local" | "importado", ...},
      "config": {...},
      "respostas": [{"id", "task", "bruto", "segundos", ...}]}
 
-Rodadas sem `esquema` são do formato anterior: valem como esquema 1 sem
-`conjunto`, e por isso só passam pela conferência item a item.
+`execucao` numera as repetições do mesmo modelo (1, 2, 3...), que servem para
+estimar a variação entre execuções com temperatura acima de zero. O esquema 1
+não tinha esse campo e migra como execução 1. Rodadas sem `esquema` são do
+formato anterior a ele: valem como execução 1 sem `conjunto`, e por isso só
+passam pela conferência item a item.
 
 A `impressao` é o hash dos prompts montados (id, tarefa e texto exato enviado
 ao modelo). Gabarito e `pega` ficam de fora de propósito: corrigir um gabarito
@@ -31,7 +34,7 @@ import re
 from datetime import datetime
 
 ESQUEMA_CONJUNTO = 1
-ESQUEMA_RODADA = 1
+ESQUEMA_RODADA = 2
 TIPOS_ORIGEM = ("local", "importado")
 
 
@@ -85,12 +88,29 @@ def impressao(itens: list[dict]) -> str:
 
 # --- rodada -------------------------------------------------------------------
 
+# `run.chamar` registra a falha como "NomeDaExcecao: mensagem". As mensagens do
+# corretor são frases ("sem número na resposta"), então dá para separar as duas.
+_FALHA_PROVEDOR = re.compile(r"^[A-Z][A-Za-z0-9_.]*: ")
+
+
+def falha_do_provedor(resposta: dict) -> bool:
+    """A chamada falhou (rede, cota, servidor)? Resposta vazia do próprio modelo não é falha: é erro dele.
+
+    A distinção importa na retomada: falha do provedor é refeita, resposta vazia
+    fica como está. Um modelo que gasta todos os tokens raciocinando e devolve
+    nada erraria do mesmo jeito em toda nova tentativa.
+    """
+    return not resposta.get("bruto") and bool(_FALHA_PROVEDOR.match(resposta.get("erro_formato") or ""))
+
 
 def migrar_rodada(dados) -> dict:
     if not isinstance(dados, dict):
         raise ValueError("rodada: esperava um objeto")
-    if _versao(dados, ESQUEMA_RODADA, "rodada") == 0:
-        return {"conjunto": None, "origem": {"tipo": "local"}, **dados, "esquema": ESQUEMA_RODADA}
+    esquema = _versao(dados, ESQUEMA_RODADA, "rodada")
+    if esquema == 0:
+        return {"conjunto": None, "origem": {"tipo": "local"}, "execucao": 1, **dados, "esquema": ESQUEMA_RODADA}
+    if esquema == 1:
+        return {**dados, "execucao": 1, "esquema": ESQUEMA_RODADA}
     return dict(dados)
 
 
@@ -105,6 +125,9 @@ def conferir_estrutura_rodada(r: dict) -> list[str]:
     erros = []
     if not isinstance(r.get("modelo"), str) or not r["modelo"].strip():
         erros.append("'modelo' deveria ser um texto não vazio")
+    execucao = r.get("execucao")
+    if not isinstance(execucao, int) or isinstance(execucao, bool) or execucao < 1:
+        erros.append(f"'execucao' deveria ser um inteiro a partir de 1, veio {execucao!r}")
     try:
         datetime.fromisoformat(str(r.get("rodadoEm")))
     except ValueError:
@@ -173,8 +196,8 @@ def conferir_rodada(rodada: dict, itens: list[dict], conjunto: dict | None = Non
             erros.append(f"tarefa inconsistente em {id_}")
             continue
         resultado = corrigir(item, resposta["bruto"])
-        if not resposta["bruto"] and resposta.get("erro_formato"):
-            # Falha do provedor: guarda o motivo registrado na execução.
+        if falha_do_provedor(resposta):
+            # Guarda o motivo registrado na execução, que o corretor não tem como saber.
             resultado["erro_formato"] = resposta["erro_formato"]
         respostas.append({**resposta, **resultado})
     if erros:
@@ -182,8 +205,11 @@ def conferir_rodada(rodada: dict, itens: list[dict], conjunto: dict | None = Non
     return respostas, set(por_id) - vistos
 
 
-def nome_arquivo(modelo: str) -> str:
-    """ollama/qwen2.5:7b -> ollama__qwen2.5_7b.json; nada de barra, espaço ou caminho relativo."""
+def nome_arquivo(modelo: str, execucao: int = 1) -> str:
+    """ollama/qwen2.5:7b -> ollama__qwen2.5_7b.json; nada de barra, espaço ou caminho relativo.
+
+    A execução 1 fica sem sufixo, que é o nome que as rodadas tinham antes das repetições.
+    """
     base = re.sub(r"[^A-Za-z0-9._-]", "_", modelo.replace("/", "__"))
     base = re.sub(r"\.{2,}", "_", base).lstrip(".")
-    return (base or "modelo") + ".json"
+    return (base or "modelo") + ("" if execucao == 1 else f"__e{execucao}") + ".json"
